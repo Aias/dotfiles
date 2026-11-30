@@ -154,7 +154,11 @@ Use relative file links in repository documents. Use the destination renderer's 
 
 ### Agent instructions
 
-State the applicable condition and desired behavior. Keep each rule short. For model-facing instructions, apply `/llm-prompt-authoring` for scope and evaluation guidance.
+State the applicable condition and desired behavior. Keep each rule short. For instructions a model reads:
+
+- Describe the intended output. Naming an excluded thing ("no people in the room") makes the model more likely to produce it, so write "an empty room".
+- Give the model static reference data it needs only occasionally, such as a route map or a schema, through a tool it calls on demand.
+- Cache a prompt prefix only when later calls reuse it exactly, and check the provider's caching rules before adding cache configuration.
 
 Read the finished text for missing context, unsupported claims, and needless words. Stop when the requested deliverable is complete.
 
