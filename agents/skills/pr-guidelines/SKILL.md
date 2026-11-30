@@ -10,7 +10,7 @@ description: >
 
 ## Context
 
-Drafting or updating a PR needs the current branch (`git branch --show-current`), the working-tree state (`git status --short`), whether a PR already exists (`gh pr view --json number,baseRefName,title,url`), and recent commit messages for style (`git log --oneline -10`). Read them in one batch before drafting, reuse the results within the session, and report a failing command rather than assuming the state it would have shown.
+Drafting or updating a PR needs the current branch (`git branch --show-current`), the working-tree state (`git status --short`), whether a PR already exists (`gh pr view --json number,baseRefName,title,url`), and recent commit messages for style (`git log --oneline -10`). Read them in one batch before drafting, reuse the results within the session, and report a failing command rather than assuming the state it would have shown. When the session spans more than one repo, pass `-R <owner>/<repo>` on every `gh pr` command, since `gh` otherwise resolves the repo from the working directory.
 
 ## Drafting and publishing
 
@@ -67,7 +67,7 @@ Never list more than 3–4 bullets in a row. Break longer lists into conceptual 
 
 ### Dependent and Cross-Repo PRs
 
-A change spanning two repos (e.g. a frontend and the backend it calls) gets one PR per repo, each on a branch named for the shared ticket. Cross-link them in both descriptions with full URLs, stating what each side provides and what it depends on. Name non-obvious causes a reviewer can't infer from the diff — a transitive dependency bump forcing a direct-dependency version, an API contract the other side must ship first.
+A change spanning two repos (e.g. a frontend and the backend it calls) gets one PR per repo, each on a branch named for the shared ticket. Rename a paired repo's tool-generated branch, such as a Conductor workspace name, to the ticket branch before opening its PR. Cross-link them in both descriptions with full URLs, stating what each side provides and what it depends on. Name non-obvious causes a reviewer can't infer from the diff — a transitive dependency bump forcing a direct-dependency version, an API contract the other side must ship first.
 
 When ship order matters, block the downstream PR loudly so it can't merge early: set it to CHANGES_REQUESTED and add an all-caps note linking the blocker — `DO NOT MERGE UNTIL <linked PR> IS DEPLOYED TO PRODUCTION`. Remove the block once the dependency lands. Cross-repo edits belong in dedicated worktrees.
 
@@ -95,7 +95,7 @@ When included, use a bulleted list for independent things to check, or an ordere
 
 ### Visual Evidence
 
-Many PRs would benefit from screenshots or videos to illustrate changes, but these can't be uploaded via GitHub's CLI or MCP. When the change is visual, capture the evidence with the available browser tools. When PR editing is authorized and a signed-in browser is available, attach the media in the PR editor; otherwise hand the user the files to upload — don't defer it to an offered follow-up, and don't leave placeholder text in the PR body.
+Many PRs would benefit from screenshots or videos to illustrate changes, but these can't be uploaded via GitHub's CLI or MCP. When the change is visual, capture the evidence with the available browser tools. When PR editing is authorized and a signed-in browser is available, attach the media in the PR editor; otherwise hand the user the files to upload — don't defer it to an offered follow-up, and don't leave placeholder text in the PR body. Skip visual evidence in a private prototype repo unless the user asks for it.
 
 ### Ticket References
 
@@ -115,6 +115,9 @@ Place `Fixes <ticket>` or `Closes <ticket>` on its own line, near the top (after
 - Checkboxes (task lists) — use plain bullets or ordered lists instead
 - The phrase "smoke test"
 - "Generated with Claude Code" or similar AI footers / co-authorship
+<!-- harness: cursor -->
+- Cursor appends `Made with [Cursor](https://cursor.com)` to the `gh pr create` command it runs. Remove it with `gh pr edit` right after creating the PR.
+<!-- /harness -->
 
 ## PR Comments and Interactions
 

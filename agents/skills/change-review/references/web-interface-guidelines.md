@@ -14,6 +14,7 @@ https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/comm
 - `spellCheck={false}` on emails/codes.
 - Submit buttons remain enabled until request starts.
 - Display errors inline; focus first error on submit.
+- Hide an option the underlying data can't support instead of offering a choice that does nothing.
 - Guard unsaved changes with `beforeunload`.
 
 ## Typography

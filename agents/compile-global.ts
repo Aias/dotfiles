@@ -8,7 +8,7 @@ import {
   rm,
   stat,
 } from "fs/promises";
-import { basename, dirname, join } from "path";
+import { dirname, join } from "path";
 
 type Target = "claude" | "codex" | "cursor" | "devin" | "antigravity";
 type Filter = Target | "shared" | "union";
@@ -259,7 +259,6 @@ async function loadSkills(repoDir: string): Promise<SkillSource[]> {
       );
       const files = await listFiles(skillDir);
       for (const relPath of files) {
-        if (basename(relPath) === "skill.feedback.md") continue;
         if (!relPath.endsWith(".md")) continue;
         const content = await readFile(join(skillDir, relPath), "utf8");
         filterHarnessSections(
@@ -333,7 +332,6 @@ async function processSkill(
   if (!included(skill.targets, filter)) return undefined;
   const processedFiles: Array<{ relPath: string; summaries: Summary[] }> = [];
   for (const relPath of skill.files) {
-    if (basename(relPath) === "skill.feedback.md") continue;
     const sourcePath = join(skill.skillDir, relPath);
     const sourceStat = await stat(sourcePath);
     if (relPath.endsWith(".md")) {

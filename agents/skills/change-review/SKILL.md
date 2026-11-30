@@ -31,6 +31,8 @@ A change-review is **change-scoped**, never repo-wide. Pick scope in this order:
 
 Never diff the full range between two long-lived branches (`dev...main`) — that pulls in unrelated merged work and pollutes the review.
 
+Attribute an addition or removal to the branch only after `git log -S<token> <merge-base>..HEAD` shows a branch commit touching it. A tip-to-tip diff shows the base's own later changes as reversed hunks. For a stacked PR, the PR's diff against its own base is the ground truth.
+
 State which scope you used in the report's first line. The answer to "how many files changed?" differs by tool, and the user will ask.
 
 Report change size as `+added / −removed` from `git diff --shortstat` or the PR's own counts (`gh pr view --json additions,deletions`), never `wc -l` of a raw diff.

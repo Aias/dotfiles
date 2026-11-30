@@ -78,12 +78,6 @@ Retry within the approved scope. Ask when a retry requires a different external 
 
 Use annotations for constraints worth carrying into every relevant session. Keep rare cases in the skill body. The compiler strips markers and calculates line references against each target's generated files. Shared ancestor summaries omit line pointers because the target files can have different line offsets. The tracked source index includes public skill summaries. Private local skills can contribute to generated target instructions without placing their summaries in tracked GLOBAL.md.
 
-## Feedback review
-
-`skill.feedback.md` is a local staging file for preferences that need review. It is excluded from deployment and ordinary skill reads. Public skill queues are gitignored; private skill queues can be versioned in the private submodule. The compiler adds no feedback-reading preamble.
-
-Use `/refine-skills` during requested maintenance to compare notes with current guidance and promote supported preferences. Approved instructions belong in the source skill or GLOBAL.md, where compilation delivers them without another file read. Use `/remember-that` when the user asks to save a standing preference directly.
-
 ## Deployment and checks
 
 ```bash

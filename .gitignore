@@ -15,4 +15,3 @@
 *.jks
 *.keystore
 agents/.build/
-**/skill.feedback.md

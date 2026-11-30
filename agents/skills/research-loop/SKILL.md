@@ -37,6 +37,8 @@ Write a short checkpoint synthesis every few steps. Stop at the step budget the 
 
 The main thread runs on the strongest tier. The user decides the step budget and the quality-against-cost trade-off for each round. Report the round's actual cost when the harness exposes it.
 
+Three defaults still rest on few trials: the heartbeat style over fan-out, the step budget (trial rounds ran 4 to 12 steps and stopped on the two-quiet-steps rule more often than on the budget), and whether a mid-tier model follows citation chains deeply enough to run a fan-out track (one such round read 11 of its 68 sources in full). Record each round's step count, stop reason, and read depth so later rounds can settle them, and update this skill when they do.
+
 ## Fan-out round
 
 When the user asks for breadth across source kinds in one pass, split the extension into four or five tracks, each on a different kind of source: academic lineage, practitioners and industry, adjacent fields (games, libraries, museums, scholarly apparatus, print and pre-web traditions), non-English traditions, the project's own code. Run the tracks as parallel subagents on a cheaper model, with no frontier model or high reasoning effort, each with a self-contained prompt that repeats the source rules below. A track logs about eight to ten sources, reads about three in full, reports one or two that a plain search would miss and why each matters, and looks for counter-evidence. The main thread chooses the tracks, spot-checks the load-bearing claims, re-fetches the images, and writes the synthesis.
@@ -59,7 +61,7 @@ The dataroom is private working space on the machine running the research. Nothi
 
 Commit the dataroom, then message the user with: what the seed changed, the strongest leads with evidence and read depth, the rarest or most surprising find, the round's sources counted by route, the key images, anything about the process that should change, the round's cost if known, and two or three candidate seeds for the next round with one recommended. Attach the synthesis. Stop for review, unless the user has said to continue on your own, in which case the recommended seed opens the next round.
 
-When the user corrects the process itself, apply the correction in the current round and add it to this skill's `skill.feedback.md` in the dotfiles source.
+When the user corrects the process itself, apply the correction in the current round and update this skill in the dotfiles source.
 
 ## Consolidation
 

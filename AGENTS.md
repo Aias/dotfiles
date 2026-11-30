@@ -40,5 +40,4 @@ Skills with `global_category` in their SKILL.md frontmatter contribute to GLOBAL
 - Output format: `Category|skills/skill-name|summary:L{n}|summary:subpath:L{n}`
 - Filtered instructions and skills go to `agents/.build/<target>/`; `install.sh` deploys these generated files
 - Whole-skill `metadata.targets` and `<!-- harness: target -->` blocks control inclusion. See `agents/skills/README.md`
-- Feedback files are a periodic review queue, excluded from deployment and ordinary skill reads
 - Run `make compile` after adding/editing annotations, or use `--check` to verify staleness

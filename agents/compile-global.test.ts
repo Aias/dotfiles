@@ -69,10 +69,6 @@ async function createFixture(): Promise<string> {
     join(root, "agents/skills/shared/assets/data.bin"),
     new Uint8Array([0, 1, 2, 255]),
   );
-  await write(
-    join(root, "agents/skills/shared/skill.feedback.md"),
-    "<!-- harness: codex -->\nprivate feedback\n",
-  );
   const executable = join(root, "agents/skills/shared/scripts/run.sh");
   await write(executable, "#!/bin/sh\nexit 0\n");
   await chmod(executable, 0o755);
@@ -187,11 +183,6 @@ describe("compile-global", () => {
         join(root, "agents/.build/claude/skills/targeted/SKILL.md"),
       ).exists(),
     ).toBe(true);
-    expect(
-      await Bun.file(
-        join(root, "agents/.build/codex/skills/shared/skill.feedback.md"),
-      ).exists(),
-    ).toBe(false);
     expect(
       await readFile(
         join(root, "agents/.build/codex/skills/shared/assets/data.bin"),
