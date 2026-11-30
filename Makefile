@@ -143,11 +143,11 @@ check: check-source
 	for skill in $$(ls -1d agents/skills/*/ .agents/skills/*/ agents/skills.local/*/ 2>/dev/null | xargs -I{} basename {}); do \
 		len=$${#skill}; [ $$len -gt $$max_w ] && max_w=$$len; \
 	done; \
-	printf "  %-$${max_w}s  type  claude  codex  cursor\n" "skill"; \
+	printf "  %-$${max_w}s  type  claude  codex  cursor  antigravity\n" "skill"; \
 	check_skill() { \
 		local skill="$$1" type_label="$$2" name built target exclusions status; \
 		set --; \
-		for entry in claude:.claude/skills codex:.codex/skills cursor:.cursor/skills; do \
+		for entry in claude:.claude/skills codex:.codex/skills cursor:.cursor/skills antigravity:.gemini/config/skills; do \
 			name="$${entry%%:*}"; built="agents/.build/$$name/skills/$$skill"; target="$$HOME/$${entry#*:}/$$skill"; exclusions="agents/.build/$$name/excluded-skills.txt"; status="$${YELLOW}-$${RESET}"; \
 			if [ -d "$$built" ] && [ -d "$$target" ] && [ -z "$$(rsync -anic --delete "$$built/" "$$target/")" ]; then status="$${GREEN}✓$${RESET}"; \
 			elif [ -d "$$built" ]; then status="$${RED}✗$${RESET}"; issues="$$issues $$name:$$skill"; \
@@ -155,7 +155,7 @@ check: check-source
 			elif grep -Fxq "$$skill" "$$exclusions"; then status="$${DIM}-$${RESET}"; fi; \
 			set -- "$$@" "$$status"; \
 		done; \
-		printf "  %-$${max_w}s  %b   %b       %b      %b\n" "$$skill" "$$type_label" "$$@"; \
+		printf "  %-$${max_w}s  %b   %b       %b      %b       %b\n" "$$skill" "$$type_label" "$$@"; \
 	}; \
 	for skill in $$(ls -1d agents/skills/*/ 2>/dev/null | xargs -I{} basename {}); do \
 		check_skill "$$skill" "$${DIM}[P]$${RESET}"; \

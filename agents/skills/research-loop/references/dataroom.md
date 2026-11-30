@@ -2,7 +2,7 @@
 
 Keep one dataroom per project as its own git repository outside temporary worktrees. Create the repository on the first round and commit after every step.
 
-<!-- harness: claude,codex,cursor -->
+<!-- harness: claude,codex,cursor,antigravity -->
 Use `~/Code/datarooms/<project>/` so research survives worktree removal.
 <!-- /harness -->
 

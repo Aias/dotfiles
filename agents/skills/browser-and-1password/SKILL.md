@@ -4,7 +4,7 @@ description: >
   Choose a browser for web tasks and read credentials from 1Password with `op`.
   Use before browser automation, a login in an isolated browser session, or any `op` call.
 metadata:
-  targets: claude,codex,cursor
+  targets: claude,codex,cursor,antigravity
 ---
 
 # Browsers and 1Password

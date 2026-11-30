@@ -22,12 +22,15 @@ dotfiles/
 │   └── starship.toml  # Starship prompt configuration
 ├── ghostty/
 │   └── config         # Ghostty terminal configuration
+├── antigravity/
+│   └── mcp_config.json  # Antigravity MCP servers
 ├── cursor/
 │   ├── settings.json    # Cursor editor settings
 │   ├── keybindings.json # Cursor keybindings
 │   ├── cli-config.json  # Cursor CLI template (attribution merged into ~/.cursor/cli-config.json)
 │   └── mcp.json         # MCP server config
 ├── devin/
+│   ├── acp-registry.json # Local ACP registry override (→ ~/.windsurf/acp/registry.json)
 │   ├── settings.json    # Devin editor settings
 │   ├── config.json      # Devin CLI template (read_config_from merged into ~/.config/devin/config.json)
 │   ├── plugin.json      # Manifest for the private aias Devin plugin
@@ -81,7 +84,7 @@ After this repo is on your machine and zsh is sourced, the **`dotup`** alias run
 2. Back up any existing files to `~/.dotfiles-backup/`
 3. Create symlinks from this repo to `~/` (based on `links.txt`)
 4. Copy mise global config and Cursor `global.mdc` (not symlinked — see `install.sh`); merge tracked Cursor CLI attribution into `~/.cursor/cli-config.json` and Devin `read_config_from` into `~/.config/devin/config.json` (not symlinks — each tool writes auth, model, or permissions there); symlink `~/AGENTS.md` for Cursor CLI ancestor discovery
-5. Sync all skills (personal, external, local) to `~/.claude/skills/`, `~/.codex/skills/`, and `~/.cursor/skills/`
+5. Sync all skills (personal, external, local) to `~/.claude/skills/`, `~/.codex/skills/`, `~/.cursor/skills/`, and `~/.gemini/config/skills/`
 6. Register MCP servers with Claude Code (user scope)
 
 `make link` sets `SKIP_DEPENDENCY_INSTALL=1` so Homebrew/mise steps are skipped; use it when deps are already satisfied. `make update` is for pulling latest dotfiles and re-running a full install.
@@ -170,7 +173,7 @@ make update-skills
 
 1. Delete the skill directory under `agents/skills/`, `agents/skills.local/`, or `.agents/skills/`
 2. Remove any matching entry from `skills-lock.json` (external skills)
-3. Delete the same skill name under `~/.claude/skills/`, `~/.codex/skills/`, and `~/.cursor/skills/` (not done automatically)
+3. Delete the same skill name under `~/.claude/skills/`, `~/.codex/skills/`, `~/.cursor/skills/`, and `~/.gemini/config/skills/` (not done automatically)
 
 ### Verifying Sync Status
 
@@ -181,7 +184,7 @@ make check
 Shows a table of all skills with sync status for each agent:
 
 ```
-skill                        type  claude  codex  cursor
-changelog                    [P]   ✓       ✓      ✓
-react-best-practices         [P]   ✓       ✓      ✓
+skill                        type  claude  codex  cursor  antigravity
+changelog                    [P]   ✓       ✓      ✓       ✓
+react-best-practices         [P]   ✓       ✓      ✓       ✓
 ```

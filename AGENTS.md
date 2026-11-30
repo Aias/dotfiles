@@ -4,14 +4,15 @@ Personal dotfiles repo — shell config, git, editor settings, and AI agent conf
 
 ## Structure
 
-- `agents/GLOBAL.md` — Source global instructions + compiled `@>` skill index. Harness-specific generated versions are symlinked to `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md`, packaged as the `aias` Devin plugin by `make devin-plugin`, with shared-only output at `~/AGENTS.md` and Cursor output copied to `global.mdc`.
+- `agents/GLOBAL.md` — Source global instructions + compiled `@>` skill index. Harness-specific generated versions are symlinked to `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, and `~/.gemini/config/AGENTS.md`, packaged as the `aias` Devin plugin by `make devin-plugin`, with shared-only output at `~/AGENTS.md` and Cursor output copied to `global.mdc`.
 - `agents/skills/` — Personal agent skills (tracked)
 - `agents/skills.local/` — Private skills (optional submodule)
 - `agents/compile-global.ts` — Compiles `@>` annotations from skills into GLOBAL.md's dense index
 - `agents/.build/<target>/` — Generated instructions and complete skill trees for each harness, gitignored
 - `agents/claude.settings.json` — Claude Code settings
 - `agents/codex.config.toml` — Codex settings
-- `devin/` — Devin editor settings, MCP servers, the plugin manifest, and a `read_config_from` template merged into the live `~/.config/devin/config.json`; the template turns off Claude, Cursor, and Windsurf imports so Devin loads only its own build
+- `antigravity/` — Antigravity MCP servers (`mcp_config.json` symlinked to `~/.gemini/config/mcp_config.json`)
+- `devin/` — Devin editor settings, MCP servers, local ACP registry override (`~/.windsurf/acp/registry.json`), the plugin manifest, and a `read_config_from` template merged into the live `~/.config/devin/config.json`; the template turns off Claude, Cursor, and Windsurf imports so Devin loads only its own build
 - `agents/hooks/` — Shell-command hooks shared by Claude Code and Codex (PR guideline reminder); the `.sh` entry points call `shell_commands.py`, which parses the command rather than matching its text
 - `.agents/skills/` — External skills (from skills.sh)
 - `skills-lock.json` — External skill version tracking
@@ -29,7 +30,7 @@ Personal dotfiles repo — shell config, git, editor settings, and AI agent conf
 - This repo is public. Never commit private information, credentials, machine-specific secrets, personal data, or internal-only notes here, even temporarily. Use ignored local files or tracked templates instead.
 - For agent config, dotfiles is source of truth; check symlink mapping before editing
 - Skills: personal in `agents/skills/`, private in `agents/skills.local/` (optional submodule), external in `.agents/skills/`
-- Skill deploy **does not prune** `~/.claude/skills/`, `~/.codex/skills/`, or `~/.cursor/skills/`: removing or renaming a skill in the repo leaves old directories in home until you delete them (see README _Managing Skills_ / `/skills-manager`)
+- Skill deploy **does not prune** `~/.claude/skills/`, `~/.codex/skills/`, `~/.cursor/skills/`, or `~/.gemini/config/skills/`: removing or renaming a skill in the repo leaves old directories in home until you delete them (see README _Managing Skills_ / `/skills-manager`)
 
 ## Annotation Compilation
 

@@ -10,7 +10,7 @@ import {
 } from "fs/promises";
 import { basename, dirname, join } from "path";
 
-type Target = "claude" | "codex" | "cursor" | "devin";
+type Target = "claude" | "codex" | "cursor" | "devin" | "antigravity";
 type Filter = Target | "shared" | "union";
 
 const ANNOTATION_RE = /^<!-- @> (.+?) -->$/;
@@ -25,7 +25,7 @@ const SKILL_SOURCE_DIRS = [
   ".agents/skills",
   LOCAL_SKILLS_DIR,
 ];
-const TARGETS: Target[] = ["claude", "codex", "cursor", "devin"];
+const TARGETS: Target[] = ["claude", "codex", "cursor", "devin", "antigravity"];
 const MAX_GLOBAL_BYTES = 16384;
 
 interface Summary {

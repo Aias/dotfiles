@@ -26,7 +26,12 @@ Claude | agents/hooks/check-pr-guidelines.sh | .claude/hooks/check-pr-guidelines
 Codex | agents/.build/codex/GLOBAL.md | .codex/AGENTS.md | .codex/AGENTS.md
 Codex | agents/codex.config.toml | .codex/config.toml | .codex/config.toml
 
+# Antigravity
+Antigravity | agents/.build/antigravity/GLOBAL.md | .gemini/config/AGENTS.md | .gemini/config/AGENTS.md
+Antigravity | antigravity/mcp_config.json | .gemini/config/mcp_config.json | .gemini/config/mcp_config.json
+
 # Devin
+Devin | devin/acp-registry.json | .windsurf/acp/registry.json | .windsurf/acp/registry.json
 Devin | devin/mcp_config.json | .config/devin/mcp_config.json | .config/devin/mcp_config.json
 Devin | devin/settings.json | Library/Application Support/Devin/User/settings.json | Devin/User/settings.json
 

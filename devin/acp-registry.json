@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "agents": [
+    {
+      "id": "antigravity-acp",
+      "name": "Antigravity",
+      "version": "1.0.0",
+      "description": "Google Antigravity CLI via ACP",
+      "distribution": {
+        "binary": {
+          "darwin-aarch64": {
+            "archive": "",
+            "cmd": "agy",
+            "args": ["acp"]
+          },
+          "darwin-x86_64": {
+            "archive": "",
+            "cmd": "agy",
+            "args": ["acp"]
+          }
+        }
+      }
+    }
+  ]
+}
