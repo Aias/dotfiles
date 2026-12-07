@@ -104,6 +104,9 @@ trust_level = "trusted"
 [projects."/Users/nicktrombley/Documents/ChatGPT/jev-pi"]
 trust_level = "trusted"
 
+[projects."/Users/nicktrombley/Code/wedding-planning"]
+trust_level = "trusted"
+
 [mcp_servers.linear]
 url = "https://mcp.linear.app/mcp"
 
@@ -175,7 +178,7 @@ source_type = "local"
 source = "/Users/nicktrombley/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
 
 [plugins."visualize@openai-bundled"]
-enabled = true
+enabled = false
 
 [plugins."browser@openai-bundled"]
 enabled = true

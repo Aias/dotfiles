@@ -16,9 +16,9 @@
   },
   "model": "opus",
   "skillOverrides": {
+    "dataviz": "off",
     "pangram": "user-invocable-only",
-    "system-report": "user-invocable-only",
-    "transcript-pr-review": "user-invocable-only"
+    "system-report": "user-invocable-only"
   },
   "hooks": {
     "PreToolUse": [

@@ -177,6 +177,8 @@ A cast is a symptom: the type is too wide somewhere upstream. Fix the source, no
 - Favor readability over brevity; avoid mirror variables.
 - Follow existing conventions: use `rg`, `fd`, git history before adding patterns.
 - Don't declare variables only used once immediately after; inline them.
+<!-- @> React Effects only sync external systems; derive in render and act in event handlers -->
+- Use `useEffect` only to synchronize with a system outside React. Derive values during render, reset subtrees with `key`, run interaction work in the event handler, read external stores with `useSyncExternalStore`, and ignore stale responses in fetch Effects.
 
 ### Imports & dependencies
 

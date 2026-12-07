@@ -186,5 +186,5 @@ Shows a table of all skills with sync status for each agent:
 ```
 skill                        type  claude  codex  cursor  antigravity
 changelog                    [P]   ✓       ✓      ✓       ✓
-react-best-practices         [P]   ✓       ✓      ✓       ✓
+write                        [P]   ✓       ✓      ✓       ✓
 ```
