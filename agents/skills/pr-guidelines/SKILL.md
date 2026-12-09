@@ -60,6 +60,7 @@ Never list more than 3–4 bullets in a row. Break longer lists into conceptual 
 - Present tense — "Adds validation for empty inputs" not "Added validation for empty inputs". This applies to both the opening paragraph and bullet points.
 - Drop subject pronouns. Use "we" for team-level decisions or project direction. "I" only for genuinely first-person observations.
 - Problem or motivation before solution. Explain what was broken, missing, or needed, then what was done.
+- For a secondary change inside a PR, state the change, the new behavior, and why it is better. Mention the old behavior only as a contrast inside that statement, and don't refer to individual commits.
 - Direct — every sentence adds information. No preamble, hedging, or filler.
 - Mention edge cases as asides or parentheticals, not dedicated sections.
 - Group small related changes at the end with "Also:" or "A couple other semi-related changes:".
