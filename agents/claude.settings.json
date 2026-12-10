@@ -30,6 +30,15 @@
             "command": "~/.claude/hooks/check-pr-guidelines.sh"
           }
         ]
+      },
+      {
+        "matcher": "WebSearch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"additionalContext\":\"REMINDER: Keep your guess (an expected value or conclusion) out of web search queries so the results can contradict it. If this query included one, search again with the open question.\"}}'"
+          }
+        ]
       }
     ]
   },
@@ -111,7 +120,7 @@
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "xhigh"
     },
     "claude-fable-5-1": {
       "effortLevel": "xhigh"
