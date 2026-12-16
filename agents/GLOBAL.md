@@ -66,7 +66,7 @@ Read `/change-review` for detailed review and cleanup criteria.
 - **Type safety is absolute.** Use the strongest type system available. Never override inferred or calculated types: no assertions, casts, suppressions, or escape hatches (TypeScript's `any`, `as`, `!`, `@ts-ignore`, or their equivalents). If the type system resists, the code is wrong, so fix the code, not the types.
 - **Name with the domain's own vocabulary.** This covers files, scripts, directories, functions, variables, types, and branches. Use the term the domain and the existing code already use for a concept. Where none exists, define one and use only that term for that concept everywhere. Name by role and effect where the name is read (`archive_expired_invoices.sh`, not `invoice_script.sh` or `cleanup.sh`), and keep implementation details out of interface names. Prefer the specific word to the generic one: no `manager`, `handler`, `util`, `data`, `helper`, or `process` unless nothing more exact exists. Abbreviate only where the domain or codebase already does (`id`, `url`). No slang, jokes, or chat-culture words. When two terms fit, choose the one a specification would use.
 - **Use canonical tooling.** Regenerate generated outputs, including during conflict resolution, and never hand-edit them. Prefer maintainer-provided migrations. Resolve accepted tool findings at their source instead of silencing them with ignore, exclude, or skip configuration.
-- **Verify in proportion to risk.** Run the relevant existing checks (typecheck, lint, tests) before handoff and the repository's required gates before any commit, repeating them only after relevant changes. Add tests only where the task asks or the repo keeps tests for that kind of change, sized like the neighbors. Run the app, drive the browser, or exercise the CLI when behavior, state, a flow, or layout could break in ways the checks miss, and let a small, well-understood adjustment rest on the checks. Keep verification silent and fix failures within scope without narrating routine recovery. Report only unresolved failures, blockers, or gaps that affect the result or need the user's decision.
+- **Verify in proportion to risk.** Run relevant checks before handoff and required gates before commits. Repeat only after relevant changes. Add tests when asked or customary, sized like their neighbors. Exercise the app, browser, or CLI when checks could miss regressions. Fix failures quietly. Omit routine successes, including passing tests and preflight, from updates and final replies. Give test counts only when asked or when they help explain the result. Report unresolved failures, blockers, or gaps affecting the result or requiring a decision.
 - Edit the smallest coherent portion of a file, and rewrite the whole file when most of it changes. Keep vertical whitespace tight, with blank lines only between logical chunks.
 
 ## Tools & Libraries
@@ -83,8 +83,10 @@ Prefer the harness's structured search tool (e.g. Grep) over shell `rg`. In the 
 **Bound tool discovery.** When searching `ALL_TOOLS`, filter by provider or tool name first and print at most 20 names plus the match count. Narrow further before reading selected descriptions. Search descriptions only when names are insufficient, with the same output bound.
 <!-- /harness -->
 
+**Reuse an isolated browser without taking focus.**
+
 <!-- harness: claude,codex,cursor,antigravity -->
-**Use an isolated browser, ask before touching Dia, and read each 1Password value once per session.** Read `/browser-and-1password` before browser automation or any `op` call.
+Ask before using Dia. Read `/browser-and-1password` before browser automation or `op`. Read each value once per session.
 
 **Keep investigation artifacts out of `/private` and harness scratchpads.** Screenshots and other temporary artifacts go in the workspace artifacts folder (Conductor's `.context`), else a task-named folder in `~/Downloads`.
 <!-- /harness -->

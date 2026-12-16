@@ -11,6 +11,8 @@ metadata:
 
 ## Choose an isolated browser
 
+Prefer headless testing. Keep the same browser open for repeated checks and use fresh contexts when tests need clean state. If a visible window is necessary, keep it in the background without taking focus unless the user asks to see it.
+
 Use a session isolated from the user's own browser whenever it can do the job: the globally installed `agent-browser` CLI (`agent-browser skills get core` prints its version-matched guide), the harness's built-in browser, or a plain fetch when text is enough. These need no permission, including for pages behind a login. When an isolated session needs credentials, read them from 1Password with `op read` and pipe the password to `agent-browser auth save <name> --password-stdin` so it never appears in a command argument.
 
 Dia is the user's primary browser and may be in active use. Ask before opening or navigating a Dia tab or resizing its window, whether through claude-in-chrome or computer use. Google Chrome is usually closed, so check which browser claude-in-chrome is connected to before acting, and never launch Chrome to get a connection.

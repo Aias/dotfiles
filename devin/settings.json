@@ -80,12 +80,13 @@
   "typescript.experimental.useTsgo": true,
   "typescript.preferences.includePackageJsonAutoImports": "on",
   "window.autoDetectColorScheme": false,
-  "devin.acp.preferredAgent": "devin-cli",
+  "devin.acp.preferredAgent": "devin-cloud",
   "devin.acp.enabledAgents": {
     "devin-cli": true,
     "claude-acp": true,
     "codex-acp": true,
-    "cursor": false
+    "cursor": false,
+    "devin-cloud": true
   },
   "devin.acp.agentPreferences": {
     "devin-cli": {
