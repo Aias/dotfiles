@@ -124,6 +124,31 @@ check: check-source
 	echo ""; \
 	printf "$${BOLD}Devin (special)$${RESET}\n"; \
 	check_merged devin/config.json .config/devin/config.json read_config_from; \
+	if [ -d "$$HOME/.t3/userdata/providers/antigravity" ]; then \
+		t3_found=0; \
+		for config_dir in "$$HOME/.t3/userdata/providers/antigravity"/*/config; do \
+			[ -d "$$config_dir" ] || continue; \
+			if [ "$$t3_found" -eq 0 ]; then \
+				echo ""; \
+				printf "$${BOLD}Antigravity (T3 Code)$${RESET}\n"; \
+				t3_found=1; \
+			fi; \
+			t3_target="$$config_dir/AGENTS.md"; \
+			t3_expected="$$HOME/.gemini/config/AGENTS.md"; \
+			if [ -L "$$t3_target" ] && [ "$$(readlink "$$t3_target")" = "$$t3_expected" ]; then \
+				printf "  $${GREEN}✓$${RESET} %s\n" "T3 Antigravity AGENTS.md"; \
+			elif [ -L "$$t3_target" ]; then \
+				printf "  $${RED}✗$${RESET} %s $${DIM}(wrong target)$${RESET}\n" "T3 Antigravity AGENTS.md"; \
+				issues="$$issues t3-antigravity:AGENTS.md"; \
+			elif [ -e "$$t3_target" ]; then \
+				printf "  $${RED}✗$${RESET} %s $${DIM}(not a symlink)$${RESET}\n" "T3 Antigravity AGENTS.md"; \
+				issues="$$issues t3-antigravity:AGENTS.md"; \
+			else \
+				printf "  $${YELLOW}-$${RESET} %s $${DIM}(missing)$${RESET}\n" "T3 Antigravity AGENTS.md"; \
+				issues="$$issues t3-antigravity:AGENTS.md"; \
+			fi; \
+		done; \
+	fi; \
 	echo ""; \
 	printf "$${BOLD}Node (special)$${RESET}\n"; \
 	if [ -f ~/.config/mise/config.toml ] && ! [ -L ~/.config/mise/config.toml ]; then \

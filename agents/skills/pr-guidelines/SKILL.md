@@ -1,9 +1,11 @@
 ---
 name: pr-guidelines
 description: >
-  Use when opening or updating a GitHub PR through any tool (`gh pr create`/`gh pr edit`, a harness's
-  built-in PR tools, or a GitHub MCP): drafting title/body, choosing base branch, or refreshing the
-  description after new pushes. Triggers on "create PR", "PR description", "update the PR".
+  Use when opening, updating, or commenting on a GitHub PR through any tool (`gh pr create`/`gh pr edit`,
+  `pull_request_*`, a harness's built-in PR tools, or a GitHub MCP): drafting title/body, choosing base
+  branch, refreshing the description after pushes, or posting review replies and comments. Triggers on
+  "create PR", "PR description", "update the PR", review follow-up, and PR comment replies.
+global_category: Workflow
 ---
 
 # PR Guidelines
@@ -128,6 +130,7 @@ Posting a comment, reply, or review on GitHub is a publish action. Do it when th
 
 After posting a PR, watch it for about 15 minutes for comments and reviews from any reviewer, bot or human. Judge each finding adversarially: confirm from source that the failure can actually happen before changing anything. Fix confirmed defects within the PR's scope, run the repository's required checks, push, and reply in the comment's thread with the fixing commit. Decline unreachable, speculative, or out-of-scope findings with a reply that gives the reason from the code. Merging stays outside this follow-up and needs its own authorization.
 
+<!-- @> Prefix every GitHub PR comment or review reply with `*<model>:* ` in the same paragraph -->
 The agent posts through the user's own GitHub account, so attribution belongs in the body. Open every agent-authored comment with an italicized model name and colon, followed by the comment in the same paragraph:
 
 *<model>:* <comment body>

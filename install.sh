@@ -189,6 +189,25 @@ install_links() {
 install_links
 
 # ─────────────────────────────────────────────────────────────
+# T3 Code isolated Antigravity config (mirrors skills & mcp_config.json, omits AGENTS.md)
+# ─────────────────────────────────────────────────────────────
+
+install_t3_antigravity_rules() {
+    local t3_root="$HOME/.t3/userdata/providers/antigravity"
+    [[ -d "$t3_root" ]] || return 0
+    local config_dir started=false
+    for config_dir in "$t3_root"/*/config; do
+        [[ -d "$config_dir" ]] || continue
+        if [[ "$started" == "false" ]]; then
+            section "Antigravity (T3 Code)"
+            started=true
+        fi
+        backup_and_link "$HOME/.gemini/config/AGENTS.md" "$config_dir/AGENTS.md" "T3 Antigravity AGENTS.md"
+    done
+}
+install_t3_antigravity_rules
+
+# ─────────────────────────────────────────────────────────────
 # mise global config (copy, not symlink — trusted_config_paths must live in a
 # real ~/.config/mise/config.toml for GUI git clients to honor project trust)
 # ─────────────────────────────────────────────────────────────
