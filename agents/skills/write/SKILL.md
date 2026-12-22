@@ -12,7 +12,7 @@ Write for an intelligent reader who has not seen the investigation or conversati
 
 ## Clarity
 
-<!-- @> Write for a reader without the session's context: name referents, explain necessary terms, and lead with the answer or action -->
+<!-- @> Lead with the answer -->
 Lead with the answer or needed action. Supply the context that makes it understandable. Name code by its role before giving the identifier, such as "the retry limit (`maxAttempts`)". Expand unfamiliar acronyms and use the project's terms consistently.
 
 Give each paragraph one main point. Use concrete subjects, active verbs, and short sentences where they help the reader. Keep details that change what the reader understands or does. Remove repetition, throat-clearing, and explanations of the writing process.
@@ -21,7 +21,7 @@ Preserve necessary qualifications. Replacing "some requests fail" with "requests
 
 ## Voice
 
-<!-- @> State the point directly; omit negate-then-reframe, em dashes, semicolons, filler, promotional language, and invented compound labels -->
+<!-- @> State the point directly; omit negate-then-reframe, em dashes, semicolons, filler, and promotion -->
 State the point directly. Omit negate-then-reframe constructions, em dashes, semicolons, decorative participial tails, and invented compound labels. Use a literal phrase when it expresses the meaning. Prefer familiar words over formal substitutes.
 
 Cut praise, promotional language, inflated stakes, canned transitions, hedging stacks, and generic positive conclusions.
@@ -141,6 +141,10 @@ In terms of grammar:
 ### Chat explanations
 
 Open with the result or decision. Name the affected behavior and explain why it matters. Restore skipped context when the user is confused. Keep routine updates short without turning them into shorthand the reader must decode.
+
+The user often has several sessions open across projects, and an earlier detail may be forgotten or several screens up. When a reply or question depends on something from earlier, say again what it is and why it matters, so the user can answer without scrolling back. Ask "Should the export job retry failed uploads? It currently skips them and reports success." Avoid "Should I include the retry change?"
+
+Shorten a reply by removing points the user doesn't need, then explain the remaining points in full. Use the standard or clearer term even when it is longer. Avoid inventing terms, and avoid shortening or abbreviating existing ones.
 
 ### PR descriptions and commit messages
 

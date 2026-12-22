@@ -28,6 +28,7 @@ Pause to ask for clarification or challenge the user's assumptions at any point.
 - When the user changed your code, review the delta, explain the rationale, and propose a GLOBAL.md update if needed. Re-read files before editing if time has passed.
 - When asked whether behavior is known or documented, link the primary sources (official docs, release notes, RFCs, or GitHub issues and PRs).
 - **Pair every identifier with its name**: `PROJ-412 (checkout retry backoff)` or `PR #1847 (rate-limit middleware)`, never a bare number, in chat, plans, and written artifacts.
+- **Keep messages clear on their own.** The user runs many sessions: restate past items and why they matter. Be brief by cutting points, not shortening or inventing terms.
 - **Recommend, don't menu**, and label paths precisely: reserve "recommended" or "idiomatic" for what the tool's maintainers endorse, and don't call the smallest diff "the right way."
 
 ## Model Tier and Writing Quality
@@ -109,5 +110,5 @@ Dotfiles paths under `~/Code/dotfiles` refer to the user's machine. For source e
 Code Quality|skills/change-review|No shipped stubs, mocks, hardcoded fixtures, or "temporary" literals. Replace stand-ins with real sources before handoff. Mid-stream stubs stay greppable through a stub/mock-prefixed identifier, never a comment:L97|Hard rule: a file may not cross from below 1000 lines to above. Only waiver is extremely uniform content (data table, generated code, flat enum) where any split would hurt readability. Decompose first by default:L104|React Effects only sync external systems; derive in render and act in event handlers:L178|No barrel files (index.ts re-exports). Import directly from source modules:L187|Pin dependency updates to the latest stable patch range (`~1.2.3`), never a broad `^` range:L193|Prefer native semantic elements. Preserve keyboard interaction and visible focus when building or simplifying UI:L206|Treat design mockups as styling references: map their values to existing tokens and rebuild layout with the codebase's patterns:L211|Style selected, active, and expanded states through data or appropriate ARIA attributes and CSS selectors rather than conditional class names:L230
 Workflow|skills/pr-guidelines|Prefix every GitHub PR comment or review reply with `*<model>:* ` in the same paragraph:L127
 Workflow|skills/remember-that|A task-specific instruction does not establish a standing preference:L12
-Writing|skills/write|Write for a reader without the session's context: name referents, explain necessary terms, and lead with the answer or action:L15|State the point directly; omit negate-then-reframe, em dashes, semicolons, filler, promotional language, and invented compound labels:L23
+Writing|skills/write|Lead with the answer:L15|State the point directly; omit negate-then-reframe, em dashes, semicolons, filler, and promotion:L23
 <!-- END COMPILED -->
