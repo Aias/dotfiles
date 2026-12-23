@@ -21,7 +21,7 @@ The inventory and deployment commands below target the user's dotfiles checkout 
 
 ## Current State
 
-Inventory and cleanup decisions need the three source directories (`agents/skills/`, `.agents/skills/`, `agents/skills.local/`) and the four deploy targets (`~/.claude/skills/`, `~/.codex/skills/`, `~/.cursor/skills/`, `~/.gemini/config/skills/`). Devin gets skills from the uploaded `aias` plugin, so run `make devin-plugin` and upload the bundle after skill changes. `make check` prints all of them with sync status; list a directory directly only when acting on it. Orphans (deployed but no source) are the deploy-target names absent from every source directory; list them with the command in [Cleanup Orphaned Skills](#cleanup-orphaned-skills).
+Inventory and cleanup decisions need the three source directories (`agents/skills/`, `.agents/skills/`, `agents/skills.local/`) and the four deploy targets (`~/.claude/skills/`, `~/.codex/skills/`, `~/.cursor/skills/`, `~/.gemini/config/skills/`). Devin gets skills from the uploaded `aias` plugin, so run `make devin-plugin` after skill changes and give the user the bundle to upload. `make check` prints all of them with sync status; list a directory directly only when acting on it. Orphans (deployed but no source) are the deploy-target names absent from every source directory; list them with the command in [Cleanup Orphaned Skills](#cleanup-orphaned-skills).
 
 ## Directory Structure
 
@@ -38,7 +38,7 @@ dotfiles/
 ~/.gemini/config/skills/     # Deployed skills (via make link)
 ```
 
-Read [the inclusion format](../README.md#harness-inclusion) when changing target metadata. Preserve local `metadata.targets` values across upstream updates.
+Read the inclusion format in `~/Code/dotfiles/agents/skills/README.md` when changing target metadata. Preserve local `metadata.targets` values across upstream updates.
 
 ## Install or Update a Skill
 
@@ -65,7 +65,6 @@ bunx skills add <org>/<repo> --skill <skill-name> -a claude-code -y
 rm .claude/skills/<skill-name>
 
 make link
-rm -rf .claude/skills # Remove the whole subfolder, it's not needed
 ```
 
 If an external skill has been adopted into `agents/skills/` (vendored as a personal skill), don't reinstall it — remove its entry from `skills-lock.json` so the install pipeline skips it.

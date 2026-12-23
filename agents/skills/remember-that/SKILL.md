@@ -29,7 +29,7 @@ The dotfiles paths below belong to the user's machine. Request local access befo
 | Deterministic enforcement | A hook and its harness registration |
 | A skill that proved wrong or incomplete during a task | That skill's source, edited directly |
 
-Edit dotfiles sources, not installed copies. Keep private information out of tracked files in the public dotfiles repository. Harness-private memory can hold a project's working context, but it stays harness-private and machine-local, so standing rules belong in the source files above.
+Edit dotfiles sources, not installed copies. Keep private information out of tracked files in the public dotfiles repository. Standing rules belong in the source files above so that every harness gets them. When the user asks for a harness's own memory or knowledge feature, use that.
 
 For a skill with `global_category`, add an annotation only when the rule belongs in every relevant session. Keep detailed procedures in the skill. Use harness sections for guidance that applies only to a particular harness.
 

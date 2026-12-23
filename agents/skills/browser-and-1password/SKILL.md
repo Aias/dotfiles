@@ -13,12 +13,18 @@ metadata:
 
 Prefer headless testing. Keep the same browser open for repeated checks and use fresh contexts when tests need clean state. If a visible window is necessary, keep it in the background without taking focus unless the user asks to see it.
 
-Use a session isolated from the user's own browser whenever it can do the job: the globally installed `agent-browser` CLI (`agent-browser skills get core` prints its version-matched guide), the harness's built-in browser, or a plain fetch when text is enough. These need no permission, including for pages behind a login. When an isolated session needs credentials, read them from 1Password with `op read` and pipe the password to `agent-browser auth save <name> --password-stdin` so it never appears in a command argument.
+Use a session isolated from the user's own browser whenever it can do the job: the globally installed `agent-browser` CLI (`agent-browser skills get core` prints its version-matched guide), the harness's built-in browser, or a plain fetch when text is enough. These need no permission, including for pages behind a login. When an isolated session needs credentials, read them from 1Password with `op read` and pipe the password to `agent-browser auth save <name> --url <login page> --username <user> --password-stdin` so it never appears in a command argument.
 
-Dia is the user's primary browser and may be in active use. Ask before opening or navigating a Dia tab or resizing its window, whether through claude-in-chrome or computer use. Google Chrome is usually closed, so check which browser claude-in-chrome is connected to before acting, and never launch Chrome to get a connection.
+When a site blocks one browser, try another isolated one before reporting the page as unreachable.
+
+Dia is the user's primary browser and may be in active use. Ask before opening or navigating a Dia tab or resizing its window, whatever tool drives it.
+
+<!-- harness: claude -->
+Google Chrome is usually closed, so check which browser claude-in-chrome is connected to before acting, and don't launch Chrome to get a connection.
+<!-- /harness -->
 
 ## Read each 1Password value once
 
 Every `op` call, including a search, asks the user for approval, so keep it to one call per credential per session. When a task needs the same value more than once, write it with a single `op read` into a temporary secrets or env file with owner-only permissions (`umask 077`) in the session's scratch directory, and have later commands and scripts load it from that file.
 
-When the item isn't known, ask the user which one to use instead of searching vaults or accounts. When delegating, do the read yourself and pass subagents the file path. Never print or read the file's contents yourself. Delete the file when the task is done.
+When the user has named the service but not the item, one `op item list` search is worth its approval. Ask when it leaves several plausible items, or when the service itself is unknown. When delegating, do the read yourself and pass subagents the file path. Never print or read the file's contents yourself. Delete the file when the task is done.

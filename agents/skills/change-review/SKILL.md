@@ -31,7 +31,7 @@ A change-review is **change-scoped**, never repo-wide. Pick scope in this order:
 
 Never diff the full range between two long-lived branches (`dev...main`) — that pulls in unrelated merged work and pollutes the review.
 
-Attribute an addition or removal to the branch only after `git log -S<token> <merge-base>..HEAD` shows a branch commit touching it. A tip-to-tip diff shows the base's own later changes as reversed hunks. For a stacked PR, the PR's diff against its own base is the ground truth.
+Attribute a change to the branch from its merge-base diff. When that leaves doubt, check the branch's own commits with `git log -S<token>`, `-G<regex>`, or a path. A tip-to-tip diff shows the base's own later changes as reversed hunks. For a stacked PR, the PR's diff against its own base is the ground truth.
 
 State which scope you used in the report's first line. The answer to "how many files changed?" differs by tool, and the user will ask.
 
@@ -45,7 +45,7 @@ Brief — full workflow in [references/review.md](references/review.md).
 - Delegate substantial independent review work when it can run in parallel with useful local review. Choose the relevant axes for the change: correctness, instruction compliance, dead code, complexity, or spec conformance. Small focused changes can be reviewed directly.
 - Use the strongest available tier for review judgment. Validate consequential findings adversarially, with a fresh reviewer when independent scrutiny adds value.
 - **Cite file path + line range** on every finding. Never restate the diff.
-- **Numbered list** with stable IDs (`#1`, `#2`, ...) so the user can reply "fix 2, 3, 5". Findings are grouped into **Clear fixes** (one right solution, all get applied regardless of severity) vs **Decisions needed** (a product/design choice gates the fix — options + one recommendation each); state what breaks, for whom, and why the evidence supports it. See [references/review.md](references/review.md#phase-4-report).
+- **Numbered list** with stable IDs (`#1`, `#2`, ...) so the user can reply "fix 2, 3, 5". Findings are grouped into **Clear fixes** (one right solution, worth making at any severity once the user moves to APPLY) vs **Decisions needed** (the fix depends on a product or design choice — options + one recommendation each); state what breaks, for whom, and why the evidence supports it. See [references/review.md](references/review.md#phase-4-report).
 - **High signal in the report, not in the finders.** Finders report everything with confidence and severity; validation filters. The [explicit false-positives list](references/review.md#explicit-false-positives) (pre-existing issues, linter-catchable, pedantic nits) is a category exclusion that binds every stage.
 
 ## APPLY Mode
@@ -71,9 +71,9 @@ These apply to both modes — they shape what counts as a finding (REVIEW) and w
 
 ### Primary outcome: net LOC reduction
 
-After cleanup, total LOC should usually be lower than before. If cleanup increases LOC, keep it only when it clearly reduces complexity or risk, and call out that tradeoff explicitly.
+Cleanup leaves fewer lines than it found, measured from the state just before the cleanup. When it comes out longer, rework it.
 
-Diff size is itself a finding. A version bump that produces 20k+ lines of diff, or a feature that costs 10k+ lines for a small surface, is suspect — flag it and look for the maintainer-provided codemod, an idiomatic API the project missed, or generated content that should be excluded from review.
+Diff size is itself a finding. A version bump that produces 20k+ lines of diff, or a feature that costs 10k+ lines for a small feature area, is suspect — flag it and look for the maintainer-provided codemod, an idiomatic API the project missed, or generated content that should be excluded from review.
 
 When categorizing a large diff, split into: **generated / boilerplate / moved / new logic**. The user evaluates PR quality partly by the new-logic fraction.
 
@@ -82,7 +82,7 @@ When categorizing a large diff, split into: **generated / boilerplate / moved / 
 - Extra defensive checks or try/catch blocks abnormal for that codepath (especially if called by trusted/validated callers).
 - Casts to `any` or `as` to get around type issues (see [Type safety](#type-safety)).
 - Unnecessary or redundant type annotations.
-- Variable declarations only used once right after declaration — inline them.
+- Variables used once right after declaration, when the name adds nothing — inline them.
 - Style inconsistent with the surrounding file.
 - Interface comments the change introduces: UI copy that narrates what the interface already shows (see [Interface copy](#interface-copy)).
 
@@ -93,7 +93,7 @@ When categorizing a large diff, split into: **generated / boilerplate / moved / 
 - **Repetition that serves an argument.** Callbacks, deliberate restatement, or layered comments that reinforce intent are not duplication. Only flag *fully duplicated / redundant* sections.
 - **Specific semantic intent.** A `<dialog>` wrapper exists for top-layer semantics; a button-styled-as-link exists for download behavior. Read the intent before flattening.
 
-<!-- @> No shipped stubs, mocks, hardcoded fixtures, or "temporary" literals. Replace stand-ins with real sources before handoff. Mid-stream stubs stay greppable through a stub/mock-prefixed identifier, never a comment -->
+<!-- @> No shipped stubs, mocks, hardcoded fixtures, or "temporary" literals. Give a mid-stream stand-in a stub/mock-prefixed name and replace it before handoff -->
 
 ### No shipped stubs, mocks, or temporary values
 
@@ -101,7 +101,7 @@ Stubs, mocks, hardcoded fixtures, "temporary" literals, debug values, and inline
 
 If a stub must exist mid-stream (active debugging, intentional prototyping), make it greppable through its identifier (a `stub`/`mock`-prefixed name), never through a comment. Before handoff, search the touched feature for `STUB`, `MOCK`, fixture arrays, and hardcoded values that mirror enum or option labels, and remove them. Unmarked stubs are a first-class REVIEW finding.
 
-<!-- @> Hard rule: a file may not cross from below 1000 lines to above. Only waiver is extremely uniform content (data table, generated code, flat enum) where any split would hurt readability. Decompose first by default -->
+<!-- @> Keep files under 1000 lines, decomposing before a change pushes one over. Uniform content such as a data table or generated code is exempt -->
 
 ### The 1000-line ceiling
 
@@ -144,15 +144,15 @@ A scratch tool built to make one decision shows the candidate in its real contex
 
 ### Process residue
 
-Source, schema, config, and prose describe the destination shape. Flag temporal references such as "now", "previously", and "used to", and rollout metadata such as ticket IDs, "this PR", "this migration", phase or MVP labels, and shorthand that assumes the author's context.
+Source, schema, config, and prose describe the finished design. Flag temporal references such as "now", "previously", and "used to", and rollout metadata such as ticket IDs, "this PR", "this migration", phase or MVP labels, and shorthand that assumes the author's context.
 
-When a shape or behavior changes, migrate to it fully. Flag unrequested compatibility shims, legacy aliases, and old-format branches. A schema describes the canonical shape. Keep explanations of what a construct replaced or why it moved in the PR description or comments.
+When a shape or behavior changes, migrate to it fully. Flag unrequested compatibility shims, legacy aliases, and old-format branches. A schema describes the canonical format. Keep explanations of what a construct replaced or why it moved in the PR description or comments.
 
 ### Don't silence the tool; don't roll your own codemod
 
-When a tool reports something you've already accepted as correct, run it and let downstream state settle — don't reach for `ignore` / `exclude` / `skip` config to silence it. When the upstream maintainers publish an official migration path (codemod, preset, framework-provided helper), prefer it over a handwritten substitute, even when the resulting diff is larger. A 20k-line maintainer codemod is more trustworthy than a 2k-line homegrown one. Parallel subagents > scripted refactors when no official codemod exists.
+When a tool reports something you've already accepted as correct, run it and let downstream state settle — don't reach for `ignore` / `exclude` / `skip` config to silence it. When the upstream maintainers publish an official migration path (codemod, preset, framework-provided helper), prefer it over a handwritten substitute, even when the resulting diff is larger. Without one, script the repetitive edits that keep their meaning everywhere, and make the ones that need judgment individually.
 
-A lint rule targets a behavior, not a token. Switching to a sibling construct that produces the same flagged output — a wrapper or alternate API that emits exactly what a `no-X` rule forbids — dodges the rule without honoring it, and is still a workaround. Two honest paths: fix at the root so the rule passes on its merits, or, when the rule genuinely doesn't fit the case, write a real standard for the codebase and disable the rule deliberately. An off-the-cuff sibling swap is neither.
+A lint rule targets a behavior, not a token. Switching to a sibling construct that produces the same flagged output — a wrapper or alternate API that emits exactly what a `no-X` rule forbids — dodges the rule without honoring it, and is still a workaround. Two real options: fix at the root so the rule passes on its merits, or, when the rule genuinely doesn't fit the case, write a real standard for the codebase and disable the rule deliberately. An off-the-cuff sibling swap is neither.
 
 Inline suppression is a last resort, valid only when a rule blocks the sole viable approach and no compliant alternative exists. Exhaust the alternative first and offer the simpler-code path before suppressing: a rule against array-index list keys is satisfied by a stable id from the data, not a disable comment. Type-safety escape hatches (`any`, `as`, `!`, `ts-ignore`) are never the last resort — see [Type safety](#type-safety).
 
@@ -162,21 +162,20 @@ Applies when writing or reviewing TypeScript: typecheck failures, strictness, ge
 
 ### Type safety
 
-Apply GLOBAL.md's type-safety rule at every layer, including backend resolvers and services. Narrow `unknown` immediately. Type and lint suppressions remain prohibited.
+Apply GLOBAL.md's type-safety rule at every layer, including backend resolvers and services. Narrow `unknown` immediately.
 
 A cast is a symptom: the type is too wide somewhere upstream. Fix the source, not the call site.
 
 - **Tighten the upstream type so the cast and its guard both disappear.** When a parameter is declared wider than its only callers supply — `string` where the caller already hands over the source's union or enum — narrow the parameter to the real type. The cast and the runtime guard that defended it both fall away.
 - **Invert, don't widen-then-cast.** When a value doesn't fit a consumer, the fix is rarely to broaden the consumer's type and cast at the boundary. Broaden in the wrong direction and every caller inherits the looser contract. Instead, make the real type flow through from where it originates.
 - **Parse at the boundary, narrow within it.** Validate untrusted input with a schema (zod or equivalent) at the edge so a typed value flows inward; narrow runtime variants with `instanceof` or a discriminant. Both replace the assertion with a check the compiler trusts.
-- **Don't assert how the type system behaves.** A claim that "TS widens this" or "the inference fails here" is a verification step — confirm it with a minimal repro before designing around it, never from intuition.
+- **Don't assert how the type system behaves.** Confirm a claim such as "TS widens this" with the project's compiler before designing around it.
 
 ### Component & prop style
 
 - Order prop intersections: specific props before generic (`{ specific } & RootProps`).
 - Favor readability over brevity; avoid mirror variables.
 - Follow existing conventions: use `rg`, `fd`, git history before adding patterns.
-- Don't declare variables only used once immediately after; inline them.
 <!-- @> React Effects only sync external systems; derive in render and act in event handlers -->
 - Use `useEffect` only to synchronize with a system outside React. Derive values during render, reset subtrees with `key`, run interaction work in the event handler, read external stores with `useSyncExternalStore`, and ignore stale responses in fetch Effects.
 
@@ -196,10 +195,6 @@ A cast is a symptom: the type is too wide somewhere upstream. Fix the source, no
 
 <!-- @> Pin dependency updates to the latest stable patch range (`~1.2.3`), never a broad `^` range -->
 Pin updated dependencies to patch (`~1.2.3`) on the latest stable version. Don't use broad ranges (`^4`), and migrate existing `^` pins to `~` as you touch them. When a pasted snippet implies a different version than the pin, keep the pin and flag the deviation.
-
-### Checks
-
-Run type/lint checks yourself when relevant; don't ask the user to run them.
 
 ## HTML, CSS & templates
 

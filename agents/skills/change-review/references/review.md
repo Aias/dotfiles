@@ -5,16 +5,16 @@ Read-only fan-out across a change-set. Output: numbered findings in chat.
 ## Standing rules
 
 - **Read-only.** No code edits, no commits, no GitHub or Linear comments unless explicitly authorized in the session. Output is chat text only.
-- **No questions to the user during the review.** Complete the review without user intervention; questions go in the report's "open questions" section.
+- **Finish the review before asking.** Questions go in the report's "open questions" section. The exception is a base or scope you cannot establish.
 - **Verify, don't punt — and verify the invariant, not just the symptom.** Anything verifiable during the review must be verified by the reviewer — not asked back to the user. That includes reading library source code (locally in `node_modules` or upstream on GitHub), official docs, framework release notes, RFCs, GitHub issues/PRs, and the project's own git history. Web search and validation against public documentation are first-class tools for every subagent in the fan-out. Findings of the form *"this might be wrong, can you confirm?"* are not findings — they're questions the reviewer was supposed to resolve.
 
-  Extend the same rule to the invariant a finding rests on. If your claim is *"X is the case today,"* X is itself a verification step — confirm it by reading the code, not by intuition. A dedup proposal that assumes *"selected always equals the most recent"* must read the path that produces "selected." A nullability claim must read the schema. For compliance findings across multiple call sites, enumerate which sites already comply and which don't, in the finding itself — don't lump them.
+  Extend the same rule to the invariant a finding rests on. If your claim is *"X is the case now,"* X is itself a verification step — confirm it by reading the code, not by intuition. A dedup proposal that assumes *"selected always equals the most recent"* must read the path that produces "selected." A nullability claim must read the schema. For compliance findings across multiple call sites, enumerate which sites already comply and which don't, in the finding itself — don't lump them.
 - **Cite file path + line range on every finding.** A claim without a citation is a question you should have answered yourself. For claims grounded in external sources, cite the URL (docs page, library file, release note) too.
 - **Never restate the diff.** Don't include lines of code or states already obvious from the GitHub UI. Findings only.
 - **Name the impact, not just the mechanism.** A finding that says *"this Bull queue retries the failure notification"* is half a finding. The other half is what the operator or end-user observes: *"three persistent ChatEvent rows in conversation history, three response cycles, customer sees 'I'm having trouble' turns before the retry succeeds."* Without the impact line, the reader can't tell whether to block.
 
   For security findings specifically: include a concrete attack walkthrough — the API call, the inputs, the caller's permissions, and **what the attacker accomplishes beyond what their legitimate access already grants them.** Tag the finding `blocker` (the attacker gains capability they don't have) or `defense-in-depth` (the attacker can already do the equivalent legitimately; the fix is hygiene/audit-trail integrity). A `defense-in-depth` security finding is Medium, not High.
-- **Recommend the fix, don't menu it.** GLOBAL.md's *"recommend, don't menu"* rule applies inside findings too. One recommended fix per finding. Alternatives belong in prose (*"if the queue API exposes an exhausted-retries hook, prefer that; otherwise gate on `attemptsMade`"*), not in bulleted A/B options that push the choice back to the reader.
+- **Recommend the fix, don't menu it.** GLOBAL.md's *"recommend, don't menu"* rule applies inside findings too. One recommended fix per finding. Alternatives belong in prose (*"if the queue API exposes an exhausted-retries hook, prefer that; otherwise check `attemptsMade`"*), not in bulleted A/B options that push the choice back to the reader.
 
   Before suggesting *removal* of incomplete code, read the diff's intent. **Broken-because-unfinished** is not the same as **broken-because-buggy**: a not-yet-wired feature should be wired up, not amputated. The fix has to come from what the author was trying to do, not from the assumption that the broken piece should go away.
 - **Numbered list with stable IDs** (`#1`, `#2`, ...). The user replies with positional refs ("fix 2, 3, 5", "walk me through #1"). Aggregated prose loses this affordance.
@@ -112,7 +112,7 @@ Runs only when the change traces to a written spec — a Linear/GitHub issue, a 
 **The spec is an input, not ground truth.** The reviewer wasn't present for the build, and decisions made during implementation routinely supersede the written spec — so a code↔spec divergence means the doc/PR/ticket is stale at least as often as it means the code is wrong. Don't assume the code is the side that's off. Each divergence resolves one of three ways: the code is wrong, the spec is behind, or a deliberate call split the difference. Settle which from PR comments, commit messages, and linked discussion where the trail exists; when the deciding context lives only in someone's head, surface the divergence as a **reconciliation item for the author**, not a defect.
 
 Give the agent the resolved spec plus the diff, and have it report three finding classes, quoting the spec line for each:
-- **Missing / partial** — the spec asks for something the diff doesn't implement, or implements partway. Could be a genuine gap or a deliberate descope; frame it as *"spec asks X, diff omits it — intended?"* rather than asserting failure.
+- **Missing / partial** — the spec asks for something the diff doesn't implement, or implements partway. Could be a real gap or a deliberate descope; frame it as *"spec asks X, diff omits it — intended?"* rather than asserting failure.
 - **Diverges** — the diff implements the requirement differently than the spec describes. Frame bidirectionally — *"code does X, spec says Y — which is current?"* — not as *"the code is wrong."*
 - **Unrequested** — behavior the diff adds that the spec never mentions. Overlaps Axis 3's scope-creep detection from the requirements side; let synthesis dedup. The spec's silence doesn't make it wrong — the spec may simply be behind.
 
@@ -148,7 +148,7 @@ Carry confirmed findings into synthesis. Retain unresolved risks involving data 
 
 Before writing the report, reconcile the axes against each other — this is where parallel findings become a coherent verdict. Read the spec-conformance findings *first*, then re-judge the others through them — but the spec may be the outdated side (see Axis 5), so let it inform disposition without treating it as the last word:
 
-- Code the spec marks **unrequested** isn't automatically wrong. Only once you confirm it's genuinely out of scope — the PR, ticket, and discussion don't account for it — do its other findings shift from *"fix / simplify"* to *"remove, or justify it."* If the spec is plausibly just behind, present it as a reconciliation question instead of recommending removal.
+- Code the spec marks **unrequested** isn't automatically wrong. Only once you confirm it's out of scope — the PR, ticket, and discussion don't account for it — do its other findings shift from *"fix / simplify"* to *"remove, or justify it."* If the spec is plausibly just behind, present it as a reconciliation question instead of recommending removal.
 - A **missing / partial** spec finding outranks cosmetic findings on code that *is* present — a clean but incomplete diff still warrants a flag, framed as *"intended descope?"* when you can't confirm.
 - A **divergence** that coincides with a bug-scan finding on the same code is the strongest signal that the code, not the spec, is the wrong side — merge them and treat it as a defect. A divergence with nothing else attached is more likely a stale spec; keep it a reconciliation item.
 
@@ -158,8 +158,8 @@ When no spec axis ran, synthesis is just cross-axis dedup.
 
 Confirmed findings are split into two groups:
 
-- **Clear fixes** — the finding has one right solution and no product/design choice gates it. Once application is authorized, apply every selected item. Severity orders the work rather than silently reducing its scope. Never present a subset of clear fixes as the bar and leave the rest as optional polish; a confirmed problem with an unambiguous fix is fixed, whether it's a data-corrupting bug or a dead export.
-- **Decisions needed** — the fix depends on a call only the user can make (product behavior, API shape, wait-for-upstream vs. patch locally, scope tradeoffs). For each: state the options with their tradeoffs in prose and give exactly one recommendation with why. A finding lands here only when the *choice* is genuinely open — "I'd have to pick an implementation detail" does not qualify; pick it and put the finding in clear fixes.
+- **Clear fixes** — the finding has one right solution and doesn't depend on a product or design choice. Once application is authorized, apply every selected item. Severity orders the work rather than silently reducing its scope. Never present a subset of clear fixes as the bar and leave the rest as optional polish; a confirmed problem with an unambiguous fix is fixed, whether it's a data-corrupting bug or a dead export.
+- **Decisions needed** — the fix depends on a call only the user can make (product behavior, API design, wait-for-upstream vs. patch locally, scope tradeoffs). For each: state the options with their tradeoffs in prose and give exactly one recommendation with why. A finding lands here only when the *choice* is really open — "I'd have to pick an implementation detail" does not qualify; pick it and put the finding in clear fixes.
 
 List unresolved high-impact risks separately under **Unverified risks**, with the missing evidence and the investigation needed to settle each one. Keep them out of the confirmed-fix verdict.
 
@@ -251,13 +251,13 @@ Do not flag any of these. They erode the signal-to-noise ratio.
 - **Linter-catchable issues** — assume the linter runs; don't duplicate it. (Run relevant existing checks when they can resolve a finding.)
 - **Pedantic nitpicks** — a naming preference with no ambiguity cost, formatting a linter would catch, or a style choice with no behavioral or readability difference from the alternative.
 - **General code-quality concerns** (test coverage, generic security worries) unless explicitly required by AGENTS.md / CLAUDE.md.
-- **Issues silenced explicitly in code** (lint-ignore comments, `// known issue`) — the author already decided.
+- **Issues silenced explicitly in code** (lint-ignore comments, `// known issue`) — the author already decided. A suppression the diff adds over a real defect is still a finding.
 - **Intentional scaffolding** — design-system primitives, re-export barrels, framework-required exports.
 - **Repetition that serves an argument** — callbacks and deliberate restatement. Only flag *fully duplicated / redundant* sections.
 - **Specific semantic intent** — `<dialog>` for top-layer behavior, `<a download>` for download semantics, `useId` for SSR-stable IDs. Read the intent before flattening.
 - **Test files when the diff is non-test** unless the test file itself has a bug.
 - **Style suggestions** not explicitly required by AGENTS.md / CLAUDE.md.
-- **Behavior the diff deliberately changes.** When the PR's stated purpose is to remove, loosen, or replace a behavior, don't flag that removal as a regression — it's the point of the change. Confirm the intent against the PR description or the originating spec, then flag only if the deliberate change has a blast radius the author plausibly didn't weigh (e.g. dropping a guard also exposes an unrelated path). A hardcoded-broad value or removed gate chosen on purpose is an intentional change, not a bug.
+- **Behavior the diff deliberately changes.** When the PR's stated purpose is to remove, loosen, or replace a behavior, don't flag that removal as a regression — it's the point of the change. Confirm the intent against the PR description or the originating spec, then flag only if the deliberate change has a blast radius the author plausibly didn't weigh (e.g. dropping a guard also exposes an unrelated path). A hardcoded-broad value or removed condition chosen on purpose is an intentional change, not a bug.
 
 Send uncertain candidates to [validation](#phase-3-validation) with their confidence stated. The category exclusions above apply regardless of confidence.
 
@@ -265,7 +265,7 @@ Send uncertain candidates to [validation](#phase-3-validation) with their confid
 
 If the user is reviewing a teammate's branch (*"this is all orkhan, we're just reviewing his branch"*, *"compare this branch against lakshita's most recent updates"*):
 
-- APPLY is **hard-gated off**. Even an explicit-looking "fix it" should be confirmed before editing someone else's branch.
+- Edit their branch only when the user asks for edits there.
 - Read prior reviews and the teammate's responses. Report what was fixed/addressed vs what remains.
 - The framing of the report shifts: not *"problems I introduced"* but *"things to discuss before merge"*.
 - Author intent matters more — read the PR description and any Slack/comment context the user references (*"what does cooper mean by this?"*) before flagging.
@@ -295,4 +295,4 @@ Point the duplication/dead-code scanners at the **whole package the diff touches
 - **Focused supplements when one axis needs depth:** `bunx knip` (dead files/exports/deps — strong post-migration, but scaffolding is a common false positive), `similarity-ts` (AST-based duplication), `bunx jscpd` (token-based, language-agnostic duplication).
 - **`rg` / `fd` / `git grep`** — the verification workhorses: confirm a symbol is truly unused, trace call sites, check for orphaned utilities/tokens/fixtures. Reach for these to *confirm* every lead above rather than trusting any tool's report.
 
-For cleanup edits, prefer an official codemod, then parallel subagents, over `eslint --fix` or hand-written codemods. Scratch scripts that verify a finding are fine.
+For cleanup edits, prefer an official codemod.

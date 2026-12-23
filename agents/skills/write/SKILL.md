@@ -1,169 +1,120 @@
 ---
 name: write
 description: >
-  Draft or revise a written deliverable such as documentation, a PR description, an issue, or agent instructions.
+  Draft or revise a written deliverable such as documentation, a PR description, an issue, a message, or agent instructions.
   Use for explicit prose editing and /write. Routine status updates use the standing writing rules.
 global_category: Writing
 ---
 
 # Write
 
-Write for an intelligent reader who has not seen the investigation or conversation behind the text. Preserve the user's meaning and level of certainty. Apply these conventions to the guidance itself.
+Write for an intelligent reader who has not seen the investigation or conversation behind the text. Preserve the user's meaning and level of certainty.
 
 ## Clarity
 
 <!-- @> Lead with the answer -->
-Lead with the answer or needed action. Supply the context that makes it understandable. Name code by its role before giving the identifier, such as "the retry limit (`maxAttempts`)". Expand unfamiliar acronyms and use the project's terms consistently.
+Lead with the answer or needed action, then the context that makes it understandable. Name code by its role before giving the identifier, such as "the retry limit (`maxAttempts`)". Define unfamiliar terms and use the project's own terms consistently.
 
-Give each paragraph one main point. Use concrete subjects, active verbs, and short sentences where they help the reader. Keep details that change what the reader understands or does. Remove repetition, throat-clearing, and explanations of the writing process.
+Give each paragraph one main point. Explain a cause before its fix. Leave out details that don't change what the reader understands or does.
 
-Preserve necessary qualifications. Replacing "some requests fail" with "requests fail" changes the claim. State uncertainty plainly and keep evidence separate from inference.
+Preserve necessary qualifications. Replacing "some requests fail" with "requests fail" changes the claim. Say which parts are evidence and which are inference.
 
 ## Voice
 
-<!-- @> State the point directly; omit negate-then-reframe, em dashes, semicolons, filler, and promotion -->
-State the point directly. Omit negate-then-reframe constructions, em dashes, semicolons, decorative participial tails, and invented compound labels. Use a literal phrase when it expresses the meaning. Prefer familiar words over formal substitutes.
+The user's own voice comes from what they type to agents, so match that:
 
-Cut praise, promotional language, inflated stakes, canned transitions, hedging stacks, and generic positive conclusions.
+- They describe what someone sees or does ("if you tap outside the drawer it should close"), and rarely describe the code on its own.
+- They give the reason in the same sentence, joined with "so", "because", "since", or "so that". Sentences run about 16 words, with a long one now and then.
+- They use contractions, say "we" and "our" for the team, and put examples inline with "like" or "e.g."
+- They say how sure they are, in ordinary words: "I think", "probably", "maybe we could".
+- They pick the most ordinary word that fits: "contain", not "hold".
 
-Use sentence case in headings and straight quotation marks. Avoid decorative emoji, capitals for emphasis, and repeated bold-label bullets. Use lists and headings where they help the reader find information.
+Fix the spelling, punctuation, and capitals that typing quickly leaves out. Don't quote the user or repeat their exact phrasing.
 
-## Technique
+<!-- @> Write full sentences with a person or program doing something; omit em dashes, semicolons, negate-then-reframe, numbered openers ("Three things changed:"), filler, and promotion -->
+Leave out em dashes, semicolons, "it's not X, it's Y", "it does this, never that", openers that announce a count ("Three things changed:"), labels such as "Short version:", trailing "-ing" clauses that add no fact, praise, and generic conclusions. Use sentence case in headings and straight quotation marks. Use lists and headings where they help the reader find information. Bold labels in front of bullets are fine in PRs, tickets, and other writing about code, but not in anything for outside readers, such as a blog post, an essay, or a message to a customer.
 
-Large docstrings and markdown files must always be descriptive, not declarative. Hence, they:
+A pull request:
 
-- phrase things in terms of operations being carried out on data, **NEVER EVER** in terms of timeless contracts between data structures.
-- are much closer to first-person narrations of process-oriented data flow, than agentless declarations of schema-oriented invariants.
-- have actions caused by agents, not by anthropomorphized concepts.
-- show, don't tell, using deixis, scope, and context.
-- have deliberative, not constative, moods.
+> We're three major versions behind on the date picker, and customers keep telling us that they can't use it with a keyboard. v6 fixes that, so this PR upgrades us.
+>
+> v6 also changed how you pass in a date range. We only use ranges on the two report pages, so that's where most of the diff is. We can delete our own code for closing the picker when you tab out, since v6 does that for us.
 
-In terms of grammar:
+An explanation:
 
-- Use asyndeton, not polysyndeton.
-- Use hypotaxis, NOT parataxis.
-- NEVER write a restricted relative clause.
-- Structure is encoded typographically, NOT syntactically. This means don't write extremely long sentences corresponding to timeless operations, but more conversational sentences, optionally broken up with e.g. numbering, indentation, or tabbed subpoints, as would be useful whenever delineating several parts of a tangled expression.
+> If a customer changes their address during checkout, we recalculate the shipping but forget to recalculate the tax, so they see the tax for their old address until they reload the page.
 
-## Voice patterns
+A message to someone outside the team:
 
-Avoid writing either like you're writing an SAT essay or like you have an aphasia. Write plain, to-the-point, idiomatic American English. Do NOT order words in atypical patterns that are difficult to immediately parse, like object-subject-verb.
+> Hi Dana, we added the new size chart to your staging site if you'd like to take a look. Do you want shoppers to see half sizes that are sold out, or should we hide them? Right now we show them as sold out.
 
-Write candidly and normally in the present.
-- State what is true now, without editorializing or putting spin on anything; explicitly monitor your writing for editorializing, and fix it.
-- Comments are ALWAYS about what IS, not what WAS.
-- Comments should not refer to conversational context that a future reader won't have. Do not ever verbatim quote the user.
-- Don't give random small behavioral changes undue importance; explicitly check for suspiciously specific denials, often but not always fitting the patterns "{present behavior}, not {past behavior}", "{past behavior} is avoided", and so on.
-- Comments should never contain first-person pronouns.
+## Backwards English
 
-Particular patterns to avoid:
+Agents often write sentences that a reader has to decode. These are the usual causes:
 
-- Overconfident assertions, universalizing statements ("under these conditions, {this} is exactly {that}"; "the {this} *is* the {that}").
-- assertions that something is the "fundamental insight" or "deepest lesson"
-- advertisement-like speech patterns, including:
+| Cause | Backwards | Plain |
+| --- | --- | --- |
+| A thing or an idea does what only a person can do | The draft knows its owner and refuses edits from anyone else. | Only the person who created a draft can edit it. |
+| A process is the subject | Reordering triggers a save. | We save the list when you drag an item to a new place. |
+| Small words are missing | Files the importer skips get a retry. | We try again to import the files that were skipped. |
+| Nouns are stacked | checkout address validation error state | the error that customers see when we can't validate their address |
+| "The" introduces something new | The fallback handles the rest. | If a store doesn't have its own logo, we show ours. |
+| A word could be a noun or a verb | The check flags block the run. | The build stops when a check fails. |
+| Fragments are joined with commas or ", and" | Two retries, no alert, and the job goes green. | The job retries twice. If both fail, it still reports success and doesn't alert us. |
+| A denial stands in for a fact | Nothing is lost when nobody saves. | We save the draft every few seconds, so people don't have to. |
 
-    1. counting: "Three interfaces, one underlying structure", "One migration: ...", "Two structures:". NEVER EVER DO THIS.
-    2. cliffhangers: "Two findings, and one of them's worse than it looks.". NEVER EVER DO THIS.
-    3. rhetorical patterns: "The A *is* the B". "C does D, never E". "F is a G, H is an I, J is a K". NEVER EVER DO THIS.
-    4. announcing the structure of what you're about to say instead of just saying it. NEVER EVER DO THIS.
-    5. signpost phrases: "and this is the part that actually matters". "Here's the thing". "That last point matters here". "The real question is X". "What you actually care about is X". "Two things determine what the landscape looks like". "The distinction worth keeping straight:". "Two things this buys over a raw call". NEVER EVER DO THIS.
-    6. Opening labels like "Straight answer:" or "Short version:". NEVER EVER DO THIS.
-- overstretched SWE jargon, or *metaphorical language*, like:
-    artifact, bring up, buy, contract, earn, flight, footgun, gate, golden, hug, hydration, inflight, land, load-bearing, mint, name (v.), noun, own (v.), pin, plumbing, preflight, provenance, reach, runbook, seam, see, shape, ship, sit, smoke, speak, sugar, surface, touch, triage, verb, want, weld, wire
-- the words honest, genuine, fair, pushback, today, tomorrow, precisely.  Don't ever say these.
-- rhetorical inversion formulas like "It's not X. It's Y" or similar
-- more generally, negative ontologies:
+Start such a sentence again from what it means. Reordering it, chopping it up, or swapping in synonyms leaves the problem in place.
 
-    1. "it does this, never that";
-    2. "this happens here, and that happens nowhere";
-    3. "it does this, and does not do that"
-    4. "this does not do what nobody asked for"
-    5. "one lock with no privileges receives this"
-- em dashes, en dashes, decorative unicode characters, or emojis
-- formulaic balance structures: "Not only X, but also Y"; "While X is true, it is important to note..."; "In conclusion"; "To summarize"
-- Headings that begin with question words, or question words used at the heads of noun phrases
-- cycling through synonyms for variety's sake, or defaulting to the rule of three ("x, y, and z") when only two things matter
+## Words to avoid
 
-Never verbatim quote the user, or documents, unless pointing something about about the *quote itself*. Do not parrot their exact phrasings. Don't parrot things in general.
+These are fine as real names in the code or when they are literally true ("Maria owns the export job"). Anywhere else, use the plain word:
 
-## No backwards English
-
-This is a strain of human-hostile word salad that AI agents, particularly but not only Opus and Fable 5, constantly create, everywhere. Backwards English must be totally purged.
-Characteristics of Backwards English:
-
-1. **Nominalized descriptions or processes used as subjects**, often leaning on gerunds, adverbs, or hypostatic abstractions.
-    - "Picking generates the..."
-    - "Cluelessness manufactures..."
-    - "The code knows..."
-    - "The success story transfers..."
-2. **Periodic sentences**: the subject of the sentence is suspended until its very end.
-3. **Abstractions used as agents**: a thing that is not an agent is treated as though it were an agent. "A trigger names no moment...".
-    - Extremely common with verbs like {earns, buys, sees, reaches, knows, owns, names, kept, speaks, touches, sits, wants, hugs, has}. This is why most of these words are banned.
-    - In the worst cases, this generalizes to entire abstract noun phrases made into the subjects of verbs.
-4. **Grammatically incorrect use of nouns**: "nothing is lost except the metadata, which was ornament" (instead of the correct "*ornamentation*").
-5. **Comma chains**: several items chained via commas without any connector. Often but not always in parentheticals: "Typical forum profile settings (username, avatar, signature, privacy) do not...".
-6. **Bipartite statements**: Statements clumsily joined together with `, and`. "Every enabled attempt gets tested, and a match enqueues a job".
-7. **Object-subject-verb ordering**. "A body the check refuses...". Sometimes OSV noun phrases are made into the subject, or object, of another noun phrase, which leads to word salad like "One pass names the column no fold sees" and must be totally rewritten.
-8. **Haphazardly connected sentence fragments**: "This does that, and the thing does not affect that". Often this is a poor attempt to mechanically omit semicolons from the text, often appearing in multiple consecutive sentences. It should roughly never appear.
-9. **Strange use of numerals**: Like "One database that is served", "The server names three interfaces: ...".
-    - This includes use of 'one' where articles 'a/an/the' would work: "Fetches one provided URL". Never use 'one' where an article works.
-10. **Question words starting noun phrases**: "The process names what touches one record". Or often as the start of sentences that aren't actually questions. "What touches one record: ". Question words belong in questions.
-11. Negative ontologies, inlined counterfactuals, and conditional moods: "A body that passes this check holds nothing a column would refuse."  Often using 'never', 'cannot', or even 'nobody'.
-12. Garden path sentences, where the natural left-to-right parsing of a sentence is invalidated further down the sentence.
-
-When correcting backwards English:
-
-- do NOT merely rearrange the words in the sentence. This results in prose that's just as bad.
-- do NOT merely chop it up, making it staccato. This looks and sounds illiterate.
-- do NOT synonym swap and call it done; prose that violates the above rules must be rewritten as though from scratch, and generally shouldn't even contain the same sentence patterns.
-
-There is NO rule here that can be reliably fixed with a find/replace.
-
-## Technique (repeated for emphasis)
-
-Large docstrings and markdown files must always be descriptive, not declarative. Hence, they:
-
-- phrase things in terms of operations being carried out on data, **NEVER EVER** in terms of timeless contracts between data structures. The exception to this is an introduction saying what something fundamentally is. "This machine washes dogs" as an introduction should not be replaced with "Wash dogs with this machine".
-- are much closer to first-person narrations of process-oriented data flow, than agentless declarations of schema-oriented invariants.
-- have actions caused by agents, not by anthropomorphized concepts.
-- show, don't tell, using deixis, scope, and context.
-- have deliberative, not constative, moods.
-
-In terms of grammar:
-
-- Use asyndeton, not polysyndeton.
-- Use hypotaxis, NOT parataxis.
-- NEVER write a restricted relative clause.
-- Structure is encoded typographically, NOT syntactically.
+| Avoid | Write |
+| --- | --- |
+| has the, has no, with no | the ordinary verb: "the other photos are in the archive", "we don't have a test for this" |
+| gate, gated | "only runs if", "is behind the `x` flag", "waits for" |
+| hold, carry | contain, include |
+| keep, stay | "is still", "doesn't change" |
+| land, ship | merge, release, appear |
+| sit, live | "is in", "is at the top of" |
+| read (for a label or a value) | say, show |
+| cover | include, apply to, test |
+| settle, pin | decide, fix, set |
+| own, name (as verbs for a thing) | "is responsible for", "is called", list |
+| surface (verb), surface (noun) | show, report, page, screen |
+| seam, shape | "where the two meet", format, fields, structure |
+| earn, buy, win, want, see, know, reach, speak, touch, hug (for a thing) | say what happens |
+| load-bearing, footgun, plumbing, golden, provenance, runbook, hydration (outside its framework meaning) | important, easy to misuse, setup, expected, source, instructions, loading |
+| preflight, smoke, triage, mint, weld, wire, flight, inflight, sugar, artifact, contract, bring up | check, quick test, sort, create, connect, running, shorthand, file, agreement, start |
+| honest, genuine, fair, pushback, precisely | leave it out |
+| today, tomorrow | now, or the date |
 
 ## Deliverables
 
-### Chat explanations
-
-Open with the result or decision. Name the affected behavior and explain why it matters. Restore skipped context when the user is confused. Keep routine updates short without turning them into shorthand the reader must decode.
-
-The user often has several sessions open across projects, and an earlier detail may be forgotten or several screens up. When a reply or question depends on something from earlier, say again what it is and why it matters, so the user can answer without scrolling back. Ask "Should the export job retry failed uploads? It currently skips them and reports success." Avoid "Should I include the retry change?"
-
-Shorten a reply by removing points the user doesn't need, then explain the remaining points in full. Use the standard or clearer term even when it is longer. Avoid inventing terms, and avoid shortening or abbreviating existing ones.
-
 ### PR descriptions and commit messages
 
-Describe the problem before the solution. Use present tense, a single authorial point of view, and the final scope. Follow `/pr-guidelines` when preparing PR prose or GitHub comments. Include validation that helps a reviewer assess the change.
+Describe the problem before the solution, from a single authorial point of view, at the final scope. Follow `/pr-guidelines` when preparing PR prose or GitHub comments.
+
+### Messages to people
+
+Write casual paragraphs in the user's voice. Stay within what that person asked about or has already seen, and leave out internal names, internal reasoning, and self-justification. Phrase requests as questions or offers.
 
 ### Documentation
 
-Match the surrounding documentation's scope. Explain public behavior and durable concepts. Document internal details only where the surrounding material calls for them. Verify technical claims against the relevant implementation. Use examples when they clarify a decision or behavior.
+Match the surrounding documentation's scope. Explain public behavior and durable concepts, and describe what happens to the data and what does it. Document internal details only where the surrounding material calls for them. Verify technical claims against the implementation.
 
-Use relative file links in repository documents. Use the destination renderer's supported syntax for line links. Keep absolute machine paths in local artifacts only.
+Use relative file links in repository documents. Keep absolute machine paths in local artifacts only.
 
 ### Agent instructions
 
-State the applicable condition and desired behavior. Keep each rule short. For instructions a model reads:
+Write down what the agent can't infer: preferences, constraints, permissions, and facts about the environment. Give the condition and the reason, since current models apply "never" and "always" literally. Teach a preference with a representative example from a fresh case, distinct from the incident that prompted it. When revising, look first for a rule to rewrite or remove.
 
-- Describe the intended output. Naming an excluded thing ("no people in the room") makes the model more likely to produce it, so write "an empty room".
-- Give the model static reference data it needs only occasionally, such as a route map or a schema, through a tool it calls on demand.
-- Cache a prompt prefix only when later calls reuse it exactly, and check the provider's caching rules before adding cache configuration.
+For prompts in a product:
 
-Read the finished text for missing context, unsupported claims, and needless words. Stop when the requested deliverable is complete.
+- Describe the intended output. "An empty room" works better than "no people in the room".
+- Give the model reference data it needs only occasionally, such as a route map or a schema, through a tool it calls on demand.
+- Cache a prompt prefix only when later calls reuse it exactly, and check the provider's caching rules first.
 
-Source: [Mariven's writing guide](https://gist.githubusercontent.com/Mariven/17c2223a1293559a0b6868fbb136fedd/raw/cc1530c05f7b93abbb3896dd716a8f4072e870b0/code-style-section-3.md) and [the author's notes on its use](https://x.com/psychiel/status/2109749159687569614).
+Read the finished text once for missing context, unsupported claims, and words from the list above.
+
+Sources: [Mariven's writing guide](https://gist.githubusercontent.com/Mariven/17c2223a1293559a0b6868fbb136fedd/raw/cc1530c05f7b93abbb3896dd716a8f4072e870b0/code-style-section-3.md) and ["Why is AI-generated language so hard to understand?"](https://arxiv.org/abs/2610.29162)

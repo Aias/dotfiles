@@ -5,7 +5,6 @@ description: >
   commits, or cleanup before review/force-push. Triggers on "rewrite history", "clean up commits",
   "reorganize commits", "redo the history", "narrative commits". Requires authorization for the rewrite.
 argument-hint: [base-branch]
-allowed-tools: Bash(git:*), Read, Glob, Grep, Edit, Write
 ---
 
 ## Context
@@ -16,7 +15,7 @@ A history rewrite needs the current branch (`git branch --show-current`), a clea
 
 Rewrite the current branch's commit history with clean, narrative-quality commits. The final tree must be byte-for-byte identical to the current state — only the commits change, not the code.
 
-This rewrites the current branch. When the branch is already published, the approved rewrite includes force-pushing it.
+This rewrites the current branch. When the branch is already published, a requested rewrite includes force-pushing it.
 
 ### Steps
 
@@ -27,7 +26,7 @@ This rewrites the current branch. When the branch is already published, the appr
 
 2. **Validate preconditions**
    - Ensure no uncommitted changes (`git status --porcelain` must be empty)
-   - Record the current tree SHA for later verification: `git rev-parse HEAD^{tree}`
+   - Record the original tip (`git rev-parse HEAD`), its tree (`git rev-parse HEAD^{tree}`), and the published tip (`git rev-parse origin/<branch>`) when there is one
    - Record the current branch name
 
 3. **Analyze the full diff**
@@ -43,7 +42,7 @@ This rewrites the current branch. When the branch is already published, the appr
    - Aim for the smallest number of commits that are each independently valid but maximally separable — each commit should compile and work on its own, but no commit should mix unrelated concerns. New infrastructure before migration, migration before removal. Never delete code that is still referenced in a later commit.
    - Consider: what would a reviewer want to see first? What context do they need before the next piece makes sense?
 
-   **Stop here. Present the proposed commit list — ordered, each with a one-line summary of intent — and wait for explicit confirmation before moving on.** Do not create `_rewrite-temp` or run any tree-mutating command until the user has approved the storyline. This is a destructive rewrite; the gate matters more than the time it costs.
+   Share the planned commit list, ordered, with a one-line summary of each, then continue. The recorded tip makes the rewrite reversible. Wait for confirmation when the user asked to review the plan, the base or scope is uncertain, or the branch holds commits by someone else.
 
 5. **Rewrite the history**
    - Create a temporary branch from the branch's original merge-base, **not** from the current tip of `<base>`: `git checkout -b _rewrite-temp $(git merge-base origin/<base> <branch>)`. The tree-match check in step 6 fails if the base has advanced since the branch was created, because files outside the branch's own diff will differ. Rebase onto the current base afterward when the task calls for it.
@@ -71,12 +70,11 @@ This rewrites the current branch. When the branch is already published, the appr
      ```
 
 8. **Report**
-   - Show the new commit log: `git log <base>..HEAD --oneline`
-   - When the rewritten commits replace published history, push with `git push --force-with-lease`. Ask first when the push could discard work you did not author, such as remote commits missing from the rewrite or a branch other people push to.
+   - Show the new commit log and the original tip: `git log --reverse --oneline origin/<base>..HEAD`
+   - When the rewritten commits replace published history, push with `git push --force-with-lease=<branch>:<published tip>`. Ask first when the push could discard work you did not author, such as remote commits missing from the rewrite or a branch other people push to.
 
 ### Rules
 
 - Commit authorship follows GLOBAL.md: single authorial point of view, no AI attribution or `Co-Authored-By` lines
 - The final tree SHA must exactly match the original.
 - Do not open a pull request — that is a separate workflow
-- Force-push with `--force-with-lease`, never bare `--force`

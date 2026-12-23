@@ -12,7 +12,7 @@ A round starts from a seed the user chooses: a page, paper, site, or concept tha
 
 ## Stance
 
-Widen the space of what the project could be. The project's existing work and repositories show where an idea would attach, and the round ranges beyond them. When steps start specifying how one solution would work (routing rules, thresholds, caching, data shapes), the round has drifted into design. Return to finding more applications, especially ones that pair older ideas from the field with current models and tools.
+Widen the space of what the project could be. The project's existing work and repositories show where an idea would attach, and the round ranges beyond them. When steps start specifying how one solution would work (routing rules, thresholds, caching, data formats), the round has drifted into design. Return to finding more applications, especially ones that pair older ideas from the field with current models and tools.
 
 Stay in research until the user ends the exploration phase. Read code and data to ground or rule out an idea. Proposals for sketches, prototypes, data tests, or builds wait for that signal.
 
@@ -26,7 +26,7 @@ Each step takes a few minutes and is done by the main thread, which steers betwe
 
 1. Read the scratchpad, pick one lead, and scope the step in a line.
 2. Do one search or one close read of one specific example.
-3. Verify the load-bearing quotes and every image against the source.
+3. Verify the key quotes and every image against the source.
 4. Write `notes/round<N>/step-NN.md`: what led here and by which route (seed link, recall, first-page search, citation chain, non-English query, adjacent field), the source and its read depth, the finding with its claim labels, and any images.
 5. Rewrite the scratchpad: re-rank, prune, and add leads. New directions enter the round here.
 6. Commit the dataroom.
@@ -41,7 +41,7 @@ Three defaults still rest on few trials: the heartbeat style over fan-out, the s
 
 ## Fan-out round
 
-When the user asks for breadth across source kinds in one pass, split the extension into four or five tracks, each on a different kind of source: academic lineage, practitioners and industry, adjacent fields (games, libraries, museums, scholarly apparatus, print and pre-web traditions), non-English traditions, the project's own code. Run the tracks as parallel subagents on a cheaper model, with no frontier model or high reasoning effort, each with a self-contained prompt that repeats the source rules below. A track logs about eight to ten sources, reads about three in full, reports one or two that a plain search would miss and why each matters, and looks for counter-evidence. The main thread chooses the tracks, spot-checks the load-bearing claims, re-fetches the images, and writes the synthesis.
+When the user asks for breadth across source kinds in one pass, split the extension into four or five tracks, each on a different kind of source: academic lineage, practitioners and industry, adjacent fields (games, libraries, museums, scholarly apparatus, print and pre-web traditions), non-English traditions, the project's own code. Run the tracks as parallel subagents on a cheaper model, with no frontier model or high reasoning effort, each with a self-contained prompt that repeats the source rules below. A track logs about eight to ten sources, reads about three in full, reports one or two that a plain search would miss and why each matters, and looks for counter-evidence. The main thread chooses the tracks, spot-checks the key claims, re-fetches the images, and writes the synthesis.
 
 ## Sources
 
