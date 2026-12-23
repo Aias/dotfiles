@@ -15,7 +15,9 @@ Prefer headless testing. Keep the same browser open for repeated checks and use 
 
 Use a session isolated from the user's own browser whenever it can do the job: the globally installed `agent-browser` CLI (`agent-browser skills get core` prints its version-matched guide), the harness's built-in browser, or a plain fetch when text is enough. These need no permission, including for pages behind a login. When an isolated session needs credentials, read them from 1Password with `op read` and pipe the password to `agent-browser auth save <name> --url <login page> --username <user> --password-stdin` so it never appears in a command argument.
 
-When a site blocks one browser, try another isolated one before reporting the page as unreachable.
+In T3 Code (your tools include `preview_*`), use its built-in browser instead when the user asks for browser work, wants to watch, or needs to do a step themselves, and when a site's bot check blocks `agent-browser`. The user sees the page beside the chat and can take over. It remembers sign-ins across threads, so when a page there needs a login, ask the user to sign in once. Check your own changes with `agent-browser`, which runs in the background.
+
+When a site blocks one browser, try another isolated one before asking for Dia or reporting the page as unreachable.
 
 Dia is the user's primary browser and may be in active use. Ask before opening or navigating a Dia tab or resizing its window, whatever tool drives it.
 
