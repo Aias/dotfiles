@@ -174,7 +174,7 @@ check: check-source
 		set --; \
 		for entry in claude:.claude/skills codex:.codex/skills cursor:.cursor/skills antigravity:.gemini/config/skills; do \
 			name="$${entry%%:*}"; built="agents/.build/$$name/skills/$$skill"; target="$$HOME/$${entry#*:}/$$skill"; exclusions="agents/.build/$$name/excluded-skills.txt"; status="$${YELLOW}-$${RESET}"; \
-			if [ -d "$$built" ] && [ -d "$$target" ] && [ -z "$$(rsync -anic --delete "$$built/" "$$target/")" ]; then status="$${GREEN}✓$${RESET}"; \
+			if [ -d "$$built" ] && [ -d "$$target" ] && [ -z "$$(rsync -anic --no-times --delete "$$built/" "$$target/")" ]; then status="$${GREEN}✓$${RESET}"; \
 			elif [ -d "$$built" ]; then status="$${RED}✗$${RESET}"; issues="$$issues $$name:$$skill"; \
 			elif grep -Fxq "$$skill" "$$exclusions" && { [ -e "$$target" ] || [ -L "$$target" ]; }; then status="$${RED}✗$${RESET}"; issues="$$issues $$name:$$skill"; \
 			elif grep -Fxq "$$skill" "$$exclusions"; then status="$${DIM}-$${RESET}"; fi; \
