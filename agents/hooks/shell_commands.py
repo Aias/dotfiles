@@ -4,16 +4,7 @@ import shlex
 import sys
 
 SEPARATORS = {"&&", "||", ";", ";;", "|", "|&", "&", "(", ")"}
-GIT_GLOBAL_FLAGS_WITH_VALUE = {
-    "-C",
-    "-c",
-    "--git-dir",
-    "--work-tree",
-    "--namespace",
-    "--exec-path",
-    "--config-env",
-}
-GH_PR_FLAGS_WITH_VALUE = {"-R", "--repo"}
+GH_FLAGS_WITH_VALUE = {"-R", "--repo"}
 MUTATIVE_GH_PR_SUBCOMMANDS = {
     "close",
     "comment",
@@ -23,6 +14,7 @@ MUTATIVE_GH_PR_SUBCOMMANDS = {
     "merge",
     "ready",
     "reopen",
+    "revert",
     "review",
     "unlock",
     "update-branch",
@@ -73,14 +65,16 @@ def gh_pr_subcommands(tokens):
     for index, token in enumerate(tokens):
         if token != "gh" and not token.endswith("/gh"):
             continue
+        words = []
         cursor = index + 1
-        if cursor >= len(tokens) or tokens[cursor] != "pr":
-            continue
-        cursor += 1
-        while cursor < len(tokens) and tokens[cursor].startswith("-"):
-            cursor += 2 if tokens[cursor] in GH_PR_FLAGS_WITH_VALUE else 1
-        if cursor < len(tokens):
-            yield tokens[cursor]
+        while cursor < len(tokens) and len(words) < 2:
+            if tokens[cursor].startswith("-"):
+                cursor += 2 if tokens[cursor] in GH_FLAGS_WITH_VALUE else 1
+            else:
+                words.append(tokens[cursor])
+                cursor += 1
+        if len(words) == 2 and words[0] == "pr" and "--help" not in tokens:
+            yield words[1]
 
 
 def contains_mutative_gh_pr(command):
