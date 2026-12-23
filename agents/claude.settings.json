@@ -24,7 +24,6 @@
     "init": "off",
     "keybindings-help": "off",
     "loop": "user-invocable-only",
-    "pangram": "user-invocable-only",
     "plugin-authoring": "off",
     "run": "off",
     "schedule": "off",
