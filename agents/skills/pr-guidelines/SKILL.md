@@ -3,8 +3,8 @@ name: pr-guidelines
 description: >
   Use when opening, updating, or commenting on a GitHub PR through any tool (`gh pr create`/`gh pr edit`,
   `pull_request_*`, a harness's built-in PR tools, or a GitHub MCP): drafting title/body, choosing base
-  branch, refreshing the description after pushes, or posting review replies and comments. Triggers on
-  "create PR", "PR description", "update the PR", review follow-up, and PR comment replies.
+  branch, refreshing the description after pushes, or signing a comment. Triggers on
+  "create PR", "PR description", "update the PR", and PR comments.
 global_category: Workflow
 ---
 
@@ -122,13 +122,7 @@ Place `Fixes <ticket>` or `Closes <ticket>` on its own line, near the top (after
 - Cursor appends `Made with [Cursor](https://cursor.com)` to the `gh pr create` command it runs. Remove it with `gh pr edit` right after creating the PR.
 <!-- /harness -->
 
-## PR Comments and Interactions
-
-Posting a comment, reply, or review on GitHub is a publish action. Do it when the user asks — including replying to their inline feedback on an agent's first-pass PR — or during review follow-up on a PR you posted, but never otherwise unprompted. When asked only to "get" or "check" comments, present them in the conversation; don't reply on GitHub.
-
-### Review follow-up
-
-After posting a PR, watch it for about 15 minutes for comments and reviews from any reviewer, bot or human. Judge each finding adversarially: confirm from source that the failure can actually happen before changing anything. Fix confirmed defects within the PR's scope, run the repository's required checks, push, and reply in the comment's thread with the fixing commit. Decline unreachable, speculative, or out-of-scope findings with a reply that gives the reason from the code. Merging stays outside this follow-up and needs its own authorization.
+## PR Comments
 
 <!-- @> Prefix every GitHub PR comment or review reply with `*<model>:* ` in the same paragraph -->
 The agent posts through the user's own GitHub account, so attribution belongs in the body. Open every agent-authored comment with an italicized model name and colon, followed by the comment in the same paragraph:
@@ -136,5 +130,3 @@ The agent posts through the user's own GitHub account, so attribution belongs in
 *<model>:* <comment body>
 
 Name the model actually running. Omit effort levels. Keep the body plain text in the same paragraph. Apply this attribution to inline review replies, review summaries, and conversation comments, including those posted via `/code-review --comment`. Write PR titles and descriptions in the user's voice without AI attribution.
-
-Write for a reviewer without the session's context: open with the answer, restate referents the conversation coined, name code in the project's own terms, and cut the padding. A comment that reads like a mid-session chat update has not been re-pitched yet.

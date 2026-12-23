@@ -57,7 +57,7 @@ Explicit authorization required: pushes, merges, resets, or history rewrites on 
 
 - Run dev servers and long-running services under pitchfork if the repo has `pitchfork.toml`, else `pm2`: `pm2 start "<cmd>" --name <workspace-scoped-name> --time`, read logs with `pm2 logs <name> --nostream --lines <n>` (bare `pm2 logs` streams forever), and `pm2 delete <name>` when done.
 - Work on a feature branch, with a dedicated worktree for independent cross-repo edits. Use SSH URLs for cloning. Present commit summaries oldest first and name actual branches when explaining conflicts.
-- Post review comments only on request or during review follow-up on a PR you posted, following `/pr-guidelines`. Write commit messages and PR prose in the author's voice, without AI attribution.
+- Write commit messages and PR prose in the author's voice, without AI attribution.
 
 ## General Code Styles
 
@@ -108,7 +108,7 @@ Dotfiles paths under `~/Code/dotfiles` refer to the user's machine. For source e
 
 <!-- BEGIN COMPILED -->
 Code Quality|skills/change-review|No shipped stubs, mocks, hardcoded fixtures, or "temporary" literals. Replace stand-ins with real sources before handoff. Mid-stream stubs stay greppable through a stub/mock-prefixed identifier, never a comment:L97|Hard rule: a file may not cross from below 1000 lines to above. Only waiver is extremely uniform content (data table, generated code, flat enum) where any split would hurt readability. Decompose first by default:L104|React Effects only sync external systems; derive in render and act in event handlers:L178|No barrel files (index.ts re-exports). Import directly from source modules:L187|Pin dependency updates to the latest stable patch range (`~1.2.3`), never a broad `^` range:L193|Prefer native semantic elements. Preserve keyboard interaction and visible focus when building or simplifying UI:L206|Treat design mockups as styling references: map their values to existing tokens and rebuild layout with the codebase's patterns:L211|Style selected, active, and expanded states through data or appropriate ARIA attributes and CSS selectors rather than conditional class names:L230
-Workflow|skills/pr-guidelines|Prefix every GitHub PR comment or review reply with `*<model>:* ` in the same paragraph:L127
+Workflow|skills/pr-guidelines|Prefix every GitHub PR comment or review reply with `*<model>:* ` in the same paragraph:L121
 Workflow|skills/remember-that|A task-specific instruction does not establish a standing preference:L12
 Writing|skills/write|Lead with the answer:L15|State the point directly; omit negate-then-reframe, em dashes, semicolons, filler, and promotion:L23
 <!-- END COMPILED -->
