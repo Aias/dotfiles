@@ -16,9 +16,22 @@
   },
   "model": "opus",
   "skillOverrides": {
+    "claude-approvals": "off",
+    "code-review": "user-invocable-only",
     "dataviz": "off",
+    "eval-builder": "off",
+    "fewer-permission-prompts": "off",
+    "init": "off",
+    "keybindings-help": "off",
+    "loop": "user-invocable-only",
     "pangram": "user-invocable-only",
-    "system-report": "user-invocable-only"
+    "plugin-authoring": "off",
+    "run": "off",
+    "schedule": "off",
+    "security-review": "off",
+    "simplify": "off",
+    "system-report": "user-invocable-only",
+    "update-config": "off"
   },
   "hooks": {
     "PreToolUse": [
@@ -117,7 +130,6 @@
       "Writhing"
     ]
   },
-  "effortLevel": "xhigh",
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "xhigh"
@@ -139,8 +151,13 @@
     "/Users/nicktrombley/AGENTS.md"
   ],
   "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true,
   "feedbackSurveyState": {
     "lastShownTime": 1753980901020
-  }
+  },
+  "enableArtifact": false,
+  "deniedMcpServers": [
+    {
+      "serverName": "claude.ai Claude Docs"
+    }
+  ]
 }
