@@ -101,7 +101,7 @@ trust_level = "trusted"
 [projects."/Users/nicktrombley/Code/wedding-planning"]
 trust_level = "trusted"
 
-[projects."/Users/nicktrombley/Code/websters-api"]
+[projects."/Users/nicktrombley/Code/noah"]
 trust_level = "trusted"
 
 [mcp_servers.linear]
@@ -135,8 +135,8 @@ NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1218.42203"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/nicktrombley/.codex/plugins/cache/openai-bundled/browser/26.1218.42203/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1218.51550"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/nicktrombley/.codex/plugins/cache/openai-bundled/browser/26.1218.51550/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_SERVICE_PATH = "/Users/nicktrombley/.codex/computer-use/Codex Computer Use.app"
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 NODE_REPL_LAZY_TRUSTED_WORKER = "0"
@@ -196,6 +196,9 @@ enabled = true
 enabled = true
 
 [plugins."plan@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
 enabled = true
 
 [shell_environment_policy.set]

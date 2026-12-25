@@ -56,6 +56,8 @@ Follow `/write` for PR descriptions, documentation, tickets, and messages to oth
 
 Keep decisions, review, and user-facing prose with the strongest model. Its usage limits are the scarce resource, so delegate sizeable work that can be specified and checked: bulk edits, research tracks, one axis of a review, long debugging loops. Do a handful of tool calls yourself, and review delegated results before relying on them.
 
+For hundreds of small decisions about text or images, such as classifying, sorting, scoring, yes/no checks, or finding a bounding box, consider TypeSafe's Jev model. It returns typed answers with a confidence, and 500 page images cost about five cents. The key is `TYPESAFE_API_KEY` in `~/.secrets`. Start with [Jev with coding agents](https://docs.typesafe.ai/introduction/coding-agents.md) and the [docs index](https://docs.typesafe.ai/llms.txt). Check a sample yourself before relying on a batch, and refine its boxes when exact edges matter, because it rounds them to 1% of the image.
+
 <!-- harness: claude -->
 Fable or Opus for judgment, Sonnet for implementation, Haiku for retrieval.
 <!-- /harness -->
